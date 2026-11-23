@@ -129,7 +129,6 @@ class ServiceResource extends Resource
                             ->image()
                             ->disk('public')
                             ->directory('uploads/services')
-                            ->imageAspectRatio('16:9')
                             ->maxSize(10240),
                         TextInput::make('icon')
                             ->label('Tên Icon (nếu có)'),

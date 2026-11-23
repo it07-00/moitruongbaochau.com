@@ -131,7 +131,6 @@ class ProjectResource extends Resource
                             ->image()
                             ->disk('public')
                             ->directory('uploads/projects')
-                            ->imageAspectRatio('16:9')
                             ->maxSize(10240),
                         DatePicker::make('completed_at')
                             ->label('Ngày hoàn thành'),
