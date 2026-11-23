@@ -133,6 +133,9 @@ class PostResource extends Resource
                             ->image()
                             ->disk('public')
                             ->directory('uploads/posts')
+                            ->imageAspectRatio('16:9')
+                            ->automaticallyOpenImageEditorForAspectRatio()
+                            ->imageEditor()
                             ->maxSize(10240),
                         Toggle::make('is_featured')
                             ->label('Đánh dấu là bài viết nổi bật')
