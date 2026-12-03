@@ -10,6 +10,7 @@ use App\Models\JobApplication;
 use App\Models\JobPosting;
 use App\Models\Page;
 use App\Models\PageView;
+use App\Models\Partner;
 use App\Support\SeoData;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
@@ -29,6 +30,11 @@ class RecruitmentController extends Controller
         );
 
         $jobs = JobPosting::query()->published()->open()->latest('published_at')->paginate(12);
+        $partners = Partner::query()
+            ->where('is_active', true)
+            ->where('type', 'partner')
+            ->orderBy('sort_order')
+            ->get();
 
         $seoTitle = $page?->meta_title ?: 'Tuyển dụng Môi Trường Bảo Châu';
         $seoDescription = $page?->meta_description ?: 'Cơ hội nghề nghiệp trong lĩnh vực tư vấn, quan trắc và kỹ thuật môi trường.';
@@ -42,7 +48,7 @@ class RecruitmentController extends Controller
         );
         $seo = SeoData::withPagination($seo, $jobs);
 
-        return view('frontend.recruitment.index', compact('page', 'jobs', 'seo'));
+        return view('frontend.recruitment.index', compact('page', 'jobs', 'partners', 'seo'));
     }
 
     public function show(string $slug): View
