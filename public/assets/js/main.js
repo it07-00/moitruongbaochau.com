@@ -191,6 +191,13 @@ function initSearchToggle() {
   const svgSearch = searchTrigger.querySelector('.svg-search');
   const svgClose = searchTrigger.querySelector('.svg-close');
 
+  const closeSearch = () => {
+    searchPane.classList.remove('is-open');
+    searchTrigger.setAttribute('aria-expanded', 'false');
+    if (svgSearch) svgSearch.classList.remove('hidden');
+    if (svgClose) svgClose.classList.add('hidden');
+  };
+
   const toggleSearch = (e) => {
     if (e) {
       e.preventDefault();
@@ -198,11 +205,10 @@ function initSearchToggle() {
     }
     const isOpen = searchPane.classList.contains('is-open');
     if (isOpen) {
-      searchPane.classList.remove('is-open');
-      if (svgSearch) svgSearch.classList.remove('hidden');
-      if (svgClose) svgClose.classList.add('hidden');
+      closeSearch();
     } else {
       searchPane.classList.add('is-open');
+      searchTrigger.setAttribute('aria-expanded', 'true');
       if (svgSearch) svgSearch.classList.add('hidden');
       if (svgClose) svgClose.classList.remove('hidden');
       const input = searchPane.querySelector('input[type="search"]');
@@ -216,9 +222,13 @@ function initSearchToggle() {
 
   document.addEventListener('click', (e) => {
     if (searchPane.classList.contains('is-open') && !searchPane.contains(e.target) && !searchTrigger.contains(e.target)) {
-      searchPane.classList.remove('is-open');
-      if (svgSearch) svgSearch.classList.remove('hidden');
-      if (svgClose) svgClose.classList.add('hidden');
+      closeSearch();
+    }
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && searchPane.classList.contains('is-open')) {
+      closeSearch();
     }
   });
 }
@@ -542,8 +552,11 @@ function initTabs() {
    9. PROJECT CATEGORY FILTER
    ========================================================================== */
 function initProjectFilter() {
-  const projectFilters = document.querySelectorAll('.home-projects-filters .filter-ul a');
-  const projectItems = document.querySelectorAll('.home-projects-filters .filter-grid .item');
+  const filterContainer = document.querySelector('.home-projects-filters[data-client-filter="true"]');
+  if (!filterContainer) return;
+
+  const projectFilters = filterContainer.querySelectorAll('.filter-ul a');
+  const projectItems = filterContainer.querySelectorAll('.filter-grid .item');
 
   if (projectFilters.length > 0 && projectItems.length > 0) {
     projectFilters.forEach((btn) => {

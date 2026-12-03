@@ -89,9 +89,11 @@ class ProjectResource extends Resource
                         TextInput::make('location')
                             ->label('Địa điểm thực hiện')
                             ->maxLength(255),
-                        TextInput::make('category')
+                        Select::make('category')
                             ->label('Loại hình dự án')
-                            ->placeholder('Ví dụ: Giấy phép môi trường, Xử lý nước, Quan trắc...'),
+                            ->options(Project::CATEGORIES)
+                            ->searchable()
+                            ->placeholder('Chọn loại hình dự án'),
                         Select::make('status')
                             ->label('Trạng thái')
                             ->options(ContentStatus::class)

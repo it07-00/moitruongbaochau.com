@@ -624,9 +624,14 @@ nav#main-nav,
 }
 
 /* Search Dropdown Pane */
+.masthead .dropdown-search {
+  position: relative !important;
+}
+.masthead .dropdown-search .dropdown-pane,
 .dropdown-search .dropdown-pane {
   position: absolute !important;
   top: calc(100% + 12px) !important;
+  left: auto !important;
   right: 0 !important;
   width: 360px !important;
   max-width: calc(100vw - 24px) !important;
@@ -636,9 +641,16 @@ nav#main-nav,
   padding: 16px !important;
   z-index: 10000 !important;
   display: none;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
 }
+.masthead .dropdown-search .dropdown-pane.is-open,
 .dropdown-search .dropdown-pane.is-open {
   display: block !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  pointer-events: auto !important;
   animation: dropdownFadeIn 0.2s ease-out forwards;
 }
 

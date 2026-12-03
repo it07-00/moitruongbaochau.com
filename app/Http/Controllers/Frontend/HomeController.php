@@ -45,6 +45,18 @@ class HomeController extends Controller
             ->latest('published_at')
             ->limit(9)
             ->get();
+
+        if ($projects->isEmpty()) {
+            $projects = Project::query()
+                ->published()
+                ->select(['id', 'title', 'slug', 'category', 'client', 'location', 'summary', 'thumbnail', 'completed_at'])
+                ->latest('published_at')
+                ->limit(9)
+                ->get();
+        }
+
+        $projectCategories = Project::CATEGORIES;
+        $projectCategoryCounts = $projects->countBy('category')->all();
         $postCategories = PostCategory::query()
             ->where('is_active', true)
             ->with(['posts' => function ($query) {
@@ -98,6 +110,6 @@ class HomeController extends Controller
             $page?->og_image,
         );
 
-        return view('frontend.home', compact('page', 'sliders', 'serviceCategories', 'services', 'projects', 'posts', 'postCategories', 'testimonials', 'partners', 'presses', 'seo'));
+        return view('frontend.home', compact('page', 'sliders', 'serviceCategories', 'services', 'projects', 'projectCategories', 'projectCategoryCounts', 'posts', 'postCategories', 'testimonials', 'partners', 'presses', 'seo'));
     }
 }

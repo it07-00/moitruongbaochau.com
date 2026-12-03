@@ -15,13 +15,7 @@ class ProjectController extends Controller
     {
         $categoryFilter = request('category');
 
-        $categories = [
-            'giay-phep' => 'Giấy phép Môi trường',
-            'dtm' => 'Báo cáo ĐTM',
-            'khi-nha-kinh' => 'Khí nhà kính & ESG',
-            'xu-ly-nuoc' => 'Xử lý Nước & Khí thải',
-            'quan-trac' => 'Quan trắc Môi trường',
-        ];
+        $categories = Project::CATEGORIES;
 
         $projects = Project::query()
             ->published()
@@ -85,7 +79,7 @@ class ProjectController extends Controller
             ->published()
             ->whereKeyNot($project->getKey())
             ->when($project->category, fn ($query) => $query->where('category', $project->category))
-            ->select(['id', 'title', 'slug', 'summary', 'thumbnail', 'client'])
+            ->select(['id', 'title', 'slug', 'category', 'summary', 'thumbnail', 'client'])
             ->limit(3)
             ->get();
         $seo = SeoData::forContent($project, route('projects.show', $project->slug), 'CreativeWork');

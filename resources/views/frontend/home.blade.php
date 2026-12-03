@@ -550,6 +550,7 @@
           </div>
           <div
             class="container px-3 mx-auto z-2 relative home-projects-filters"
+            data-client-filter="true"
             data-limit="9"
             data-title-tag="h3"
           >
@@ -620,35 +621,16 @@
               <ul class="filter-ul">
                 <li>
                   <a href="#" class="active" data-filter="-1">
-                    Tất cả <span class="filter-count">(9)</span>
+                    Tất cả <span class="filter-count">({{ $projects->count() }})</span>
                   </a>
                 </li>
-                <li>
-                  <a href="#" data-filter="giay-phep">
-                    Giấy phép Môi trường <span class="filter-count">(3)</span>
-                  </a>
-                </li>
-                <li>
-                  <a href="#" data-filter="dtm">
-                    Báo cáo ĐTM <span class="filter-count">(2)</span>
-                  </a>
-                </li>
-                <li>
-                  <a href="#" data-filter="khi-nha-kinh">
-                    Khí nhà kính &amp; ESG <span class="filter-count">(2)</span>
-                  </a>
-                </li>
-                <li>
-                  <a href="#" data-filter="xu-ly-nuoc">
-                    Xử lý Nước &amp; Khí thải
-                    <span class="filter-count">(1)</span>
-                  </a>
-                </li>
-                <li>
-                  <a href="#" data-filter="quan-trac">
-                    Quan trắc Môi trường <span class="filter-count">(1)</span>
-                  </a>
-                </li>
+                @foreach ($projectCategories as $catKey => $catLabel)
+                  <li>
+                    <a href="#" data-filter="{{ $catKey }}">
+                      {{ $catLabel }} <span class="filter-count">({{ $projectCategoryCounts[$catKey] ?? 0 }})</span>
+                    </a>
+                  </li>
+                @endforeach
               </ul>
             </div>
 
@@ -657,15 +639,6 @@
               <div
                 class="filter-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 xl:gap-8"
               >
-                @php
-                  $catNameMap = [
-                    'giay-phep' => 'Giấy phép Môi trường',
-                    'dtm' => 'Báo cáo ĐTM',
-                    'khi-nha-kinh' => 'Khí nhà kính & ESG',
-                    'xu-ly-nuoc' => 'Xử lý Nước & Khí thải',
-                    'quan-trac' => 'Quan trắc Môi trường',
-                  ];
-                @endphp
                 @forelse($projects as $proj)
                   <div
                     class="item relative flex flex-col gap-4 bg-white/95 glass-effect border border-black/8 rounded-3xl p-5 shadow-sm hover:shadow-xl transition-all duration-300 group"
@@ -706,9 +679,9 @@
                           <a
                             href="{{ route('projects.index', ['category' => $proj->category]) }}"
                             class="term btn btn-secondary-2 flex-0! py-1! px-3! text-[12px]! rounded-full hover:bg-primary hover:text-white transition-colors"
-                            title="Xem các dự án {{ $catNameMap[$proj->category] ?? ($proj->category ?: 'Dự án') }}"
+                            title="Xem các dự án {{ $proj->category_label }}"
                           >
-                            {{ $catNameMap[$proj->category] ?? ($proj->category ?: 'Dự án') }}
+                            {{ $proj->category_label }}
                           </a>
                           @if($proj->completed_at)
                             <span class="text-xs text-gray-400 font-medium">
@@ -767,7 +740,7 @@
                     </div>
                   </div>
                 @empty
-                  <div class="col-span-3 text-center py-12">
+                  <div class="col-span-full text-center py-12">
                     <p class="text-gray-500">Đang cập nhật danh sách dự án...</p>
                   </div>
                 @endforelse

@@ -40,7 +40,7 @@
                 <span
                   class="term btn btn-secondary-2 flex-0! py-1! px-3.5! text-[12px]! rounded-full font-bold"
                 >
-                  {{ $project->category ?? 'Giấy phép Môi trường' }}
+                  {{ $project->category_label }}
                 </span>
                 <span
                   class="inline-flex items-center gap-1.5 text-black font-medium"
@@ -153,7 +153,7 @@
                   Hạng Mục
                 </p>
                 <p class="text-base sm:text-lg font-bold text-gray-900 mt-1">
-                  {{ $project->category ?? 'Giấy phép MT' }}
+                  {{ $project->category_label }}
                 </p>
               </div>
 
@@ -188,8 +188,11 @@
                   </p>
                   @endif
 
+                  @php
+                    $projectContent = $project->content ?? '';
+                  @endphp
                   <div class="text-gray-700 text-sm sm:text-base leading-relaxed space-y-4">
-                    {!! str_contains($project->content, '<p>') || str_contains($project->content, '<h') || str_contains($project->content, '<div>') ? app(\App\Support\OptimizedImage::class)->html($project->content) : nl2br(e($project->content)) !!}
+                    {!! str_contains($projectContent, '<p>') || str_contains($projectContent, '<h') || str_contains($projectContent, '<div>') ? app(\App\Support\OptimizedImage::class)->html($projectContent) : nl2br(e($projectContent)) !!}
                   </div>
 
                   <!-- Project Showcase Image (Khoảng cách rõ ràng giữa ảnh và text) -->
@@ -732,7 +735,7 @@
                     >
                       <span
                         class="term btn btn-secondary-2 flex-0! py-1! px-3! text-[12px]! rounded-full"
-                        >{{ $relProj->category ?? 'Hồ sơ pháp lý' }}</span
+                        >{{ $relProj->category_label }}</span
                       >
                     </div>
                     <a

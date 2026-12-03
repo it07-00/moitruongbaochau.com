@@ -17,6 +17,15 @@ class Project extends Model
     use HasPublicationStatus;
     use HasSeoAttributes;
 
+    /** @var array<string, string> */
+    public const array CATEGORIES = [
+        'giay-phep' => 'Giấy phép Môi trường',
+        'dtm' => 'Báo cáo ĐTM',
+        'khi-nha-kinh' => 'Khí nhà kính & ESG',
+        'xu-ly-nuoc' => 'Xử lý Nước & Khí thải',
+        'quan-trac' => 'Quan trắc Môi trường',
+    ];
+
     protected $fillable = [
         'title', 'slug', 'category', 'client', 'location', 'summary', 'content', 'thumbnail',
         'completed_at', 'status', 'view_count', 'tags', 'rating_average', 'rating_count', 'is_featured', 'published_at', 'meta_title',
@@ -36,5 +45,14 @@ class Project extends Model
             'rating_average' => 'decimal:1',
             'rating_count' => 'integer',
         ];
+    }
+
+    public function getCategoryLabelAttribute(): string
+    {
+        if (blank($this->category)) {
+            return 'Dự án';
+        }
+
+        return self::CATEGORIES[$this->category] ?? $this->category;
     }
 }
