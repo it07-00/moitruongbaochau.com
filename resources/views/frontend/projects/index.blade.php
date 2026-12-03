@@ -225,7 +225,7 @@
                 @forelse($projects as $proj)
                 <div
                   class="item relative flex flex-col gap-4 bg-white/95 glass-effect border border-black/8 rounded-3xl p-5 shadow-sm hover:shadow-xl transition-all duration-300 group"
-                  data-category="{{ $proj->category ?? 'giay-phep' }}"
+                  data-category="{{ $proj->category ?? '' }}"
                 >
                   <div
                     class="p-thumb c-cover overflow-hidden rounded-2xl relative aspect-16/10"

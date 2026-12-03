@@ -91,7 +91,7 @@ class ProjectResource extends Resource
                             ->maxLength(255),
                         Select::make('category')
                             ->label('Loại hình dự án')
-                            ->options(Project::CATEGORIES)
+                            ->options(fn (): array => Project::categoryOptions())
                             ->searchable()
                             ->placeholder('Chọn loại hình dự án'),
                         Select::make('status')

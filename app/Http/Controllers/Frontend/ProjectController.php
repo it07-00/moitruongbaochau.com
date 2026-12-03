@@ -15,8 +15,6 @@ class ProjectController extends Controller
     {
         $categoryFilter = request('category');
 
-        $categories = Project::CATEGORIES;
-
         $projects = Project::query()
             ->published()
             ->when($categoryFilter && $categoryFilter !== '-1' && $categoryFilter !== 'all', function ($query) use ($categoryFilter) {
@@ -28,10 +26,16 @@ class ProjectController extends Controller
 
         $categoryCounts = Project::query()
             ->published()
+            ->whereNotNull('category')
+            ->where('category', '!=', '')
             ->selectRaw('category, count(*) as total')
             ->groupBy('category')
+            ->orderByDesc('total')
             ->pluck('total', 'category')
-            ->toArray();
+            ->map(fn ($count): int => (int) $count)
+            ->all();
+
+        $categories = Project::categoriesFromCounts($categoryCounts);
 
         $totalProjects = Project::query()->published()->count();
 

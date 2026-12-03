@@ -49,7 +49,8 @@ class ProjectRenderTest extends TestCase
             ->assertOk()
             ->assertSee($project->title)
             ->assertSee('Tất cả <span class="filter-count">(1)</span>', false)
-            ->assertSee('Báo cáo ĐTM <span class="filter-count">(1)</span>', false);
+            ->assertSee('Báo cáo ĐTM <span class="filter-count">(1)</span>', false)
+            ->assertDontSee('data-filter="quan-trac"', false);
     }
 
     public function test_home_shows_zero_counts_when_no_projects_exist(): void
@@ -57,6 +58,7 @@ class ProjectRenderTest extends TestCase
         $this->get(route('home'))
             ->assertOk()
             ->assertSee('Tất cả <span class="filter-count">(0)</span>', false)
+            ->assertDontSee('data-filter="giay-phep"', false)
             ->assertSee('Đang cập nhật danh sách dự án...');
     }
 
@@ -70,8 +72,8 @@ class ProjectRenderTest extends TestCase
         ]);
 
         $other = Project::factory()->create([
-            'title' => 'Dự án quan trắc khác danh mục',
-            'category' => 'quan-trac',
+            'title' => 'Dự án tùy chỉnh khác danh mục',
+            'category' => 'Tư vấn ESG nâng cao',
             'status' => ContentStatus::Published,
             'published_at' => now()->subDay(),
         ]);
@@ -79,6 +81,8 @@ class ProjectRenderTest extends TestCase
         $this->get(route('projects.index', ['category' => 'dtm']))
             ->assertOk()
             ->assertSee($matching->title)
+            ->assertSee('Tư vấn ESG nâng cao')
+            ->assertDontSee('data-filter="giay-phep"', false)
             ->assertDontSee($other->title);
     }
 }

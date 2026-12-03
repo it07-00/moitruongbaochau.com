@@ -55,8 +55,11 @@ class HomeController extends Controller
                 ->get();
         }
 
-        $projectCategories = Project::CATEGORIES;
-        $projectCategoryCounts = $projects->countBy('category')->all();
+        $projectCategoryCounts = $projects
+            ->filter(fn (Project $project): bool => filled($project->category))
+            ->countBy('category')
+            ->all();
+        $projectCategories = Project::categoriesFromCounts($projectCategoryCounts);
         $postCategories = PostCategory::query()
             ->where('is_active', true)
             ->with(['posts' => function ($query) {

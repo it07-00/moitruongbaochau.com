@@ -49,10 +49,50 @@ class Project extends Model
 
     public function getCategoryLabelAttribute(): string
     {
-        if (blank($this->category)) {
+        return self::categoryLabelFor($this->category);
+    }
+
+    public static function categoryLabelFor(?string $category): string
+    {
+        if (blank($category)) {
             return 'Dự án';
         }
 
-        return self::CATEGORIES[$this->category] ?? $this->category;
+        return self::CATEGORIES[$category] ?? $category;
+    }
+
+    /**
+     * @param  array<string, int>  $counts
+     * @return array<string, string>
+     */
+    public static function categoriesFromCounts(array $counts): array
+    {
+        $categories = [];
+
+        foreach ($counts as $category => $count) {
+            if (blank($category) || $count <= 0) {
+                continue;
+            }
+
+            $categories[(string) $category] = self::categoryLabelFor((string) $category);
+        }
+
+        return $categories;
+    }
+
+    /**
+     * @return array<string, string>
+     */
+    public static function categoryOptions(): array
+    {
+        $existing = self::query()
+            ->whereNotNull('category')
+            ->where('category', '!=', '')
+            ->distinct()
+            ->pluck('category')
+            ->mapWithKeys(fn (string $category): array => [$category => self::categoryLabelFor($category)])
+            ->all();
+
+        return array_merge(self::CATEGORIES, $existing);
     }
 }

@@ -191,13 +191,6 @@ function initSearchToggle() {
   const svgSearch = searchTrigger.querySelector('.svg-search');
   const svgClose = searchTrigger.querySelector('.svg-close');
 
-  const closeSearch = () => {
-    searchPane.classList.remove('is-open');
-    searchTrigger.setAttribute('aria-expanded', 'false');
-    if (svgSearch) svgSearch.classList.remove('hidden');
-    if (svgClose) svgClose.classList.add('hidden');
-  };
-
   const toggleSearch = (e) => {
     if (e) {
       e.preventDefault();
@@ -205,10 +198,11 @@ function initSearchToggle() {
     }
     const isOpen = searchPane.classList.contains('is-open');
     if (isOpen) {
-      closeSearch();
+      searchPane.classList.remove('is-open');
+      if (svgSearch) svgSearch.classList.remove('hidden');
+      if (svgClose) svgClose.classList.add('hidden');
     } else {
       searchPane.classList.add('is-open');
-      searchTrigger.setAttribute('aria-expanded', 'true');
       if (svgSearch) svgSearch.classList.add('hidden');
       if (svgClose) svgClose.classList.remove('hidden');
       const input = searchPane.querySelector('input[type="search"]');
@@ -222,13 +216,9 @@ function initSearchToggle() {
 
   document.addEventListener('click', (e) => {
     if (searchPane.classList.contains('is-open') && !searchPane.contains(e.target) && !searchTrigger.contains(e.target)) {
-      closeSearch();
-    }
-  });
-
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && searchPane.classList.contains('is-open')) {
-      closeSearch();
+      searchPane.classList.remove('is-open');
+      if (svgSearch) svgSearch.classList.remove('hidden');
+      if (svgClose) svgClose.classList.add('hidden');
     }
   });
 }
