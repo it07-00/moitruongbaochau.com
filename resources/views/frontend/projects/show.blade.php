@@ -4,170 +4,111 @@
 <!-- BACKGROUND SHAPES CHUẨN QUY CHUẨN AGENTS.md 1.2 -->
         
 
-        <!-- PROJECT DETAIL HERO HEADER -->
+        <!-- PROJECT DETAIL HERO HEADER (2-COLUMN SPLIT) -->
         <section
-          class="section relative pt-12 pb-8 lg:pt-16 lg:pb-12 overflow-hidden"
+          class="section relative pt-6 pb-10 lg:pt-10 lg:pb-14 overflow-hidden"
         >
           <div class="container px-3 mx-auto">
-            <div class="max-w-4xl mx-auto text-center">
-              <!-- Subtitle Badge chuẩn quy chuẩn AGENTS.md 1.3 -->
-              <div class="inline-flex items-center gap-2 lg:gap-3 mb-3 lg:mb-4">
-                <span class="icon-list-icon">
+            <!-- Breadcrumb -->
+            <nav aria-label="Breadcrumb" class="mb-6 lg:mb-8">
+              <ol class="flex flex-wrap items-center gap-2 text-xs sm:text-sm text-gray-500">
+                <li>
+                  <a href="{{ route('home') }}" class="hover:text-primary transition-colors">Trang chủ</a>
+                </li>
+                <li aria-hidden="true">/</li>
+                <li>
+                  <a href="{{ route('projects.index') }}" class="hover:text-primary transition-colors">Dự án</a>
+                </li>
+                <li aria-hidden="true">/</li>
+                <li class="text-gray-900 font-medium truncate max-w-[260px] sm:max-w-md" aria-current="page">
+                  {{ $project->title }}
+                </li>
+              </ol>
+            </nav>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 xl:gap-12 items-center">
+              <!-- LEFT: PROJECT INFO & SPECS -->
+              <div>
+                <div class="flex flex-wrap items-center gap-3 mb-4">
+                  @if($project->category)
+                    <a
+                      href="{{ route('projects.index', ['category' => $project->category]) }}"
+                      class="term btn btn-secondary-2 flex-0! py-1! px-3.5! text-[12px]! rounded-full font-bold hover:bg-primary hover:text-white transition-colors"
+                    >
+                      {{ $project->category_label }}
+                    </a>
+                  @else
+                    <span class="term btn btn-secondary-2 flex-0! py-1! px-3.5! text-[12px]! rounded-full font-bold">
+                      {{ $project->category_label }}
+                    </span>
+                  @endif
+                  <span class="inline-flex items-center gap-1.5 text-xs sm:text-sm text-gray-500 font-medium">
+                    <svg class="size-4 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M10 12a2 2 0 1 0 4 0 2 2 0 0 0-4 0m11 0c-2.4 4-5.4 6-9 6s-6.6-2-9-6c2.4-4 5.4-6 9-6s6.6 2 9 6" />
+                    </svg>
+                    {{ number_format($project->view_count) }} lượt xem
+                  </span>
+                </div>
+
+                <h1
+                  class="entry-title text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-gray-900 leading-tight mb-4"
+                >
+                  {{ $project->title }}
+                </h1>
+
+                @if($project->summary)
+                  <p class="text-gray-600 text-sm sm:text-base leading-relaxed mb-6">
+                    {{ $project->summary }}
+                  </p>
+                @endif
+
+                <!-- COMPACT PROJECT SPECS CARD -->
+                <div class="glass-effect border border-black/8 bg-white/95 rounded-2xl p-5 shadow-sm space-y-3 text-sm">
+                  @if($project->client)
+                    <div class="flex flex-col sm:flex-row sm:items-start gap-1 sm:gap-4 pb-3 border-b border-gray-100">
+                      <span class="text-gray-500 font-medium shrink-0" style="min-width: 120px;">Chủ đầu tư</span>
+                      <span class="font-bold text-gray-900">{{ $project->client }}</span>
+                    </div>
+                  @endif
+
+                  @if($project->location)
+                    <div class="flex flex-col sm:flex-row sm:items-start gap-1 sm:gap-4 pb-3 border-b border-gray-100">
+                      <span class="text-gray-500 font-medium shrink-0" style="min-width: 120px;">Địa điểm</span>
+                      <span class="font-semibold text-gray-800">{{ $project->location }}</span>
+                    </div>
+                  @endif
+
+                  <div class="flex flex-col sm:flex-row sm:items-start gap-1 sm:gap-4 pb-3 border-b border-gray-100">
+                    <span class="text-gray-500 font-medium shrink-0" style="min-width: 120px;">Hạng mục</span>
+                    <span class="font-semibold text-primary">{{ $project->category_label }}</span>
+                  </div>
+
+                  <div class="flex flex-col sm:flex-row sm:items-start gap-1 sm:gap-4">
+                    <span class="text-gray-500 font-medium shrink-0" style="min-width: 120px;">Năm thực hiện</span>
+                    <span class="font-semibold text-gray-900">
+                      {{ $project->completed_at ? $project->completed_at->format('Y') : ($project->published_at?->format('Y') ?? 'Đang cập nhật') }}
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- RIGHT: FEATURED HERO IMAGE (16:9) -->
+              <div class="w-full">
+                <div
+                  class="w-full rounded-2xl md:rounded-3xl overflow-hidden shadow-xl shadow-black/10 border border-gray-100 bg-gray-50"
+                  style="aspect-ratio: 16 / 9;"
+                >
                   <x-frontend.image
-                    src="{{ asset("assets/images/asterisk.png") }}"
-                    class="size-5"
-                    width="24"
-                    height="24"
-                    alt="Môi Trường Bảo Châu"
+                    width="1024"
+                    height="576"
+                    src="{{ str_starts_with($project->thumbnail ?? '', 'http') ? $project->thumbnail : (str_starts_with($project->thumbnail ?? '', 'uploads/') ? asset('storage/' . $project->thumbnail) : asset('assets/images/' . ($project->thumbnail ?: 'BERICAP.jpg'))) }}"
+                    class="w-full h-full block object-cover"
+                    alt="{{ $project->title }}"
+                    loading="eager"
+                    fetchpriority="high"
+                    decoding="async"
                    />
-                </span>
-                <span
-                  class="icon-list-text bg-linear-to-r from-(--text-color) to-gra-light bg-clip-text text-transparent font-bold uppercase text-xs sm:text-sm tracking-wider"
-                >
-                  CHI TIẾT DỰ ÁN TIÊU BIỂU
-                </span>
-              </div>
-
-              <h1
-                class="entry-title p-fs-clamp-[28,46] font-extrabold tracking-tight text-gray-900 leading-[1.25] mb-5 lg:mb-6"
-              >
-                {{ $project->title }}
-              </h1>
-
-              <div
-                class="flex flex-wrap items-center justify-center gap-3 sm:gap-5 text-xs sm:text-sm text-gray-600 mb-8"
-              >
-                <span
-                  class="term btn btn-secondary-2 flex-0! py-1! px-3.5! text-[12px]! rounded-full font-bold"
-                >
-                  {{ $project->category_label }}
-                </span>
-                <span
-                  class="inline-flex items-center gap-1.5 text-black font-medium"
-                >
-                  <svg
-                    class="size-4 text-gray-400"
-                    xmlns="http://www.w3.org/2000/svg"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                    stroke="currentColor"
-                    stroke-width="2"
-                  >
-                    <path
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"
-                    />
-                    <path
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z"
-                    />
-                  </svg>
-                  {{ $project->location ?? 'KCN Toàn Quốc' }}
-                </span>
-                <span
-                  class="inline-flex items-center gap-1.5 text-black font-medium"
-                >
-                  <svg
-                    class="size-4 text-gray-400"
-                    xmlns="http://www.w3.org/2000/svg"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                    stroke="currentColor"
-                    stroke-width="2"
-                  >
-                    <path
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 0 1 2.25-2.25h13.5A2.25 2.25 0 0 1 21 7.5v11.25m-18 0A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75m-18 0v-7.5A2.25 2.25 0 0 1 5.25 9h13.5A2.25 2.25 0 0 1 21 9v7.5"
-                    />
-                  </svg>
-                  Năm thực hiện: {{ $project->completed_at ? $project->completed_at->format('Y') : ($project->published_at?->format('Y') ?? 'Đang cập nhật') }}
-                </span>
-                <span class="inline-flex items-center gap-1.5 text-black font-medium">
-                  <svg class="size-4 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M10 12a2 2 0 1 0 4 0 2 2 0 0 0-4 0m11 0c-2.4 4-5.4 6-9 6s-6.6-2-9-6c2.4-4 5.4-6 9-6s6.6 2 9 6" />
-                  </svg>
-                  {{ number_format($project->view_count) }} lượt xem
-                </span>
-              </div>
-            </div>
-
-            <!-- FEATURED HERO IMAGE -->
-            <div class="mb-10 lg:mb-16 flex justify-center relative">
-              <div
-                class="w-full rounded-2xl md:rounded-3xl overflow-hidden shadow-2xl shadow-black/10 border border-gray-100"
-              >
-                <x-frontend.image
-                  width="1200"
-                  height="600"
-                  src="{{ str_starts_with($project->thumbnail ?? '', 'http') ? $project->thumbnail : (str_starts_with($project->thumbnail ?? '', 'uploads/') ? asset('storage/' . $project->thumbnail) : asset('assets/images/' . ($project->thumbnail ?: 'BERICAP.jpg'))) }}"
-                  class="w-full h-auto block object-cover max-h-[580px]"
-                  alt="{{ $project->title }}"
-                  loading="eager"
-                  fetchpriority="high"
-                  decoding="async"
-                 />
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <!-- STATISTICS / PROJECT SPECS SECTION -->
-        <section class="section relative pb-12 lg:pb-16">
-          <div class="container px-3 mx-auto">
-            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-6 w-full">
-              <div
-                class="card-item relative glass-effect border border-black/8 bg-white/95 rounded-3xl p-5 lg:p-6 shadow-sm text-center"
-              >
-                <p
-                  class="text-xs text-black font-medium uppercase tracking-wider"
-                >
-                  Chủ Đầu Tư
-                </p>
-                <p class="text-base sm:text-lg font-bold text-gray-900 mt-1">
-                  {{ $project->client ?? 'Doanh nghiệp FDI' }}
-                </p>
-              </div>
-
-              <div
-                class="card-item relative glass-effect border border-black/8 bg-white/95 rounded-3xl p-5 lg:p-6 shadow-sm text-center"
-              >
-                <p
-                  class="text-xs text-black font-medium uppercase tracking-wider"
-                >
-                  Địa Điểm Thực Hiện
-                </p>
-                <p class="text-base sm:text-lg font-bold text-primary mt-1">
-                  {{ $project->location ?? 'Toàn Quốc' }}
-                </p>
-              </div>
-
-              <div
-                class="card-item relative glass-effect border border-black/8 bg-white/95 rounded-3xl p-5 lg:p-6 shadow-sm text-center"
-              >
-                <p
-                  class="text-xs text-black font-medium uppercase tracking-wider"
-                >
-                  Hạng Mục
-                </p>
-                <p class="text-base sm:text-lg font-bold text-gray-900 mt-1">
-                  {{ $project->category_label }}
-                </p>
-              </div>
-
-              <div
-                class="card-item relative glass-effect border border-black/8 bg-white/95 rounded-3xl p-5 lg:p-6 shadow-sm text-center"
-              >
-                <p
-                  class="text-xs text-black font-medium uppercase tracking-wider"
-                >
-                  Trạng Thái Dự Án
-                </p>
-                <p class="text-base sm:text-lg font-bold text-secondary mt-1">
-                  Đã Hoàn Thành 100%
-                </p>
+                </div>
               </div>
             </div>
           </div>
@@ -179,14 +120,9 @@
             <div
               class="grid grid-cols-1 lg:grid-cols-3 gap-8 xl:gap-14 items-start w-full"
             >
-              <!-- LEFT: ARTICLE CONTENT & SHOWCASE & SHARING (col-span-2) -->
+              <!-- LEFT: ARTICLE CONTENT & SHARING (col-span-2) -->
               <div class="lg:col-span-2">
-                <article class="entry-content space-y-12" itemscope>
-                  @if($project->summary)
-                  <p class="text-base sm:text-lg leading-relaxed text-black font-semibold italic text-gray-800 p-5 bg-emerald-50/60 rounded-2xl border-l-4 border-primary">
-                    {{ $project->summary }}
-                  </p>
-                  @endif
+                <article class="entry-content space-y-10" itemscope>
 
                   @php
                     $projectContent = $project->content ?? '';
