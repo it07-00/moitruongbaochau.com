@@ -46,83 +46,59 @@
         <!-- STATS COUNTER SECTION -->
         <section class="section relative pb-8 lg:pb-12">
           <div class="container px-3 mx-auto">
+            @php
+              $projectStats = [
+                [
+                  'number' => $websiteSettings['stat_1_number'] ?? ($page?->metadata['stat_1_number'] ?? '7'),
+                  'suffix' => $websiteSettings['stat_1_suffix'] ?? ($page?->metadata['stat_1_suffix'] ?? '+'),
+                  'title' => $websiteSettings['stat_1_title'] ?? ($page?->metadata['stat_1_title'] ?? 'Năm kinh nghiệm'),
+                  'desc' => $websiteSettings['stat_1_desc'] ?? ($page?->metadata['stat_1_desc'] ?? 'Thực chiến pháp lý & kỹ thuật'),
+                ],
+                [
+                  'number' => $websiteSettings['stat_2_number'] ?? ($page?->metadata['stat_2_number'] ?? '500'),
+                  'suffix' => $websiteSettings['stat_2_suffix'] ?? ($page?->metadata['stat_2_suffix'] ?? '+'),
+                  'title' => $websiteSettings['stat_2_title'] ?? ($page?->metadata['stat_2_title'] ?? 'Dự án đã hoàn thành'),
+                  'desc' => $websiteSettings['stat_2_desc'] ?? ($page?->metadata['stat_2_desc'] ?? 'Đúng tiến độ và quy chuẩn'),
+                ],
+                [
+                  'number' => $websiteSettings['stat_3_number'] ?? ($page?->metadata['stat_3_number'] ?? '30'),
+                  'suffix' => $websiteSettings['stat_3_suffix'] ?? ($page?->metadata['stat_3_suffix'] ?? '+'),
+                  'title' => $websiteSettings['stat_3_title'] ?? ($page?->metadata['stat_3_title'] ?? 'Chuyên gia & Kỹ sư'),
+                  'desc' => $websiteSettings['stat_3_desc'] ?? ($page?->metadata['stat_3_desc'] ?? 'Giàu kinh nghiệm & tận tâm'),
+                ],
+                [
+                  'number' => $websiteSettings['stat_4_number'] ?? ($page?->metadata['stat_4_number'] ?? '800'),
+                  'suffix' => $websiteSettings['stat_4_suffix'] ?? ($page?->metadata['stat_4_suffix'] ?? '+'),
+                  'title' => $websiteSettings['stat_4_title'] ?? ($page?->metadata['stat_4_title'] ?? 'Doanh nghiệp tin chọn'),
+                  'desc' => $websiteSettings['stat_4_desc'] ?? ($page?->metadata['stat_4_desc'] ?? 'Đồng hành trên toàn quốc'),
+                ],
+              ];
+            @endphp
             <div
               class="cards grid grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-6"
               data-fx-counter=""
               data-once="false"
               data-duration="1500"
             >
+              @foreach($projectStats as $stat)
               <div
                 class="card-item relative glass-effect group focus:outline-none border border-black/8 bg-white/95 hover:bg-white rounded-3xl p-6 lg:p-8 shadow-sm hover:shadow-lg transition-all text-center"
               >
                 <span
                   class="relative flex justify-center p-fs-clamp-[40,56] font-bold text-primary leading-tight"
                 >
-                  <span class="counter" data-counter="500">500</span>+
+                  <span class="counter" data-counter="{{ $stat['number'] }}">{{ $stat['number'] }}</span>{{ $stat['suffix'] }}
                 </span>
                 <p
                   class="mt-2 font-semibold text-gray-900 text-sm lg:text-base"
                 >
-                  Dự án hoàn thành
+                  {{ $stat['title'] }}
                 </p>
-                <p class="mt-1 text-xs lg:text-sm text-black">
-                  Đúng tiến độ và quy chuẩn
-                </p>
-              </div>
-
-              <div
-                class="card-item relative glass-effect group focus:outline-none border border-black/8 bg-white/95 hover:bg-white rounded-3xl p-6 lg:p-8 shadow-sm hover:shadow-lg transition-all text-center"
-              >
-                <span
-                  class="relative flex justify-center p-fs-clamp-[40,56] font-bold text-primary leading-tight"
-                >
-                  <span class="counter" data-counter="10">10</span>+
-                </span>
-                <p
-                  class="mt-2 font-semibold text-gray-900 text-sm lg:text-base"
-                >
-                  Năm kinh nghiệm
-                </p>
-                <p class="mt-1 text-xs lg:text-sm text-black">
-                  Thực chiến pháp lý &amp; kỹ thuật
+                <p class="mt-1 text-xs lg:text-sm text-gray-600 line-clamp-2">
+                  {{ strip_tags((string) $stat['desc']) }}
                 </p>
               </div>
-
-              <div
-                class="card-item relative glass-effect group focus:outline-none border border-black/8 bg-white/95 hover:bg-white rounded-3xl p-6 lg:p-8 shadow-sm hover:shadow-lg transition-all text-center"
-              >
-                <span
-                  class="relative flex justify-center p-fs-clamp-[40,56] font-bold text-primary leading-tight"
-                >
-                  <span class="counter" data-counter="99">99</span>%
-                </span>
-                <p
-                  class="mt-2 font-semibold text-gray-900 text-sm lg:text-base"
-                >
-                  Tỷ lệ phê duyệt
-                </p>
-                <p class="mt-1 text-xs lg:text-sm text-black">
-                  Đạt thẩm định ngay lần đầu
-                </p>
-              </div>
-
-              <div
-                class="card-item relative glass-effect group focus:outline-none border border-black/8 bg-white/95 hover:bg-white rounded-3xl p-6 lg:p-8 shadow-sm hover:shadow-lg transition-all text-center"
-              >
-                <span
-                  class="relative flex justify-center p-fs-clamp-[40,56] font-bold text-primary leading-tight"
-                >
-                  <span class="counter" data-counter="30">30</span>+
-                </span>
-                <p
-                  class="mt-2 font-semibold text-gray-900 text-sm lg:text-base"
-                >
-                  KCN &amp; Tỉnh thành
-                </p>
-                <p class="mt-1 text-xs lg:text-sm text-black">
-                  Bắc - Trung - Nam
-                </p>
-              </div>
+              @endforeach
             </div>
           </div>
         </section>
@@ -500,7 +476,7 @@
                 class="font-bold text-2xl md:text-3xl lg:text-4xl text-gray-900 leading-tight"
               >
                 Được Tin Chọn Bởi Hơn
-                <span class="text-primary">300+ Doanh Nghiệp</span>
+                <span class="text-primary">{{ $websiteSettings['stat_4_number'] ?? '800' }}{{ $websiteSettings['stat_4_suffix'] ?? '+' }} Doanh Nghiệp</span>
               </h2>
             </div>
 

@@ -186,21 +186,21 @@
                   >
                     <span
                       class="counter text-left w-fit inline-block tracking-tight"
-                      data-counter="{{ $page?->metadata['stat_1_number'] ?? ($websiteSettings['stat_1_number'] ?? '7') }}"
+                      data-counter="{{ $websiteSettings['stat_1_number'] ?? ($page?->metadata['stat_1_number'] ?? '7') }}"
                     >
-                      {{ $page?->metadata['stat_1_number'] ?? ($websiteSettings['stat_1_number'] ?? '7') }}
+                      {{ $websiteSettings['stat_1_number'] ?? ($page?->metadata['stat_1_number'] ?? '7') }}
                     </span>
-                    {{ $page?->metadata['stat_1_suffix'] ?? ($websiteSettings['stat_1_suffix'] ?? '+') }}
+                    {{ $websiteSettings['stat_1_suffix'] ?? ($page?->metadata['stat_1_suffix'] ?? '+') }}
                   </span>
                   <p
                     class="mt-2 mb-3 h6 font-semibold text-black/90 c-hover group-hover:text-black group-focus:text-black"
                   >
-                    {{ $page?->metadata['stat_1_title'] ?? ($websiteSettings['stat_1_title'] ?? 'Năm kinh nghiệm') }}
+                    {{ $websiteSettings['stat_1_title'] ?? ($page?->metadata['stat_1_title'] ?? 'Năm kinh nghiệm') }}
                   </p>
                   <p
                     class="leading-relaxed text-sm text-gray-600 group-hover:text-black group-focus:text-black"
                   >
-                    {!! $page?->metadata['stat_1_desc'] ?? ($websiteSettings['stat_1_desc'] ?? 'Chúng tôi luôn tự tin để tư vấn và đưa ra giải pháp phù hợp nhằm giải quyết tất cả các vấn đề khó khăn của doanh nghiệp về Giấy phép Môi trường, Báo cáo ĐTM, Khí nhà kính ESG và Xử lý Nước thải.') !!}
+                    {!! $websiteSettings['stat_1_desc'] ?? ($page?->metadata['stat_1_desc'] ?? 'Chúng tôi luôn tự tin để tư vấn và đưa ra giải pháp phù hợp nhằm giải quyết tất cả các vấn đề khó khăn của doanh nghiệp về Giấy phép Môi trường, Báo cáo ĐTM, Khí nhà kính ESG và Xử lý Nước thải.') !!}
                   </p>
                 </div>
                 <div
@@ -211,21 +211,21 @@
                   >
                     <span
                       class="counter text-left w-fit inline-block tracking-tight"
-                      data-counter="{{ $page?->metadata['stat_2_number'] ?? ($websiteSettings['stat_2_number'] ?? '500') }}"
+                      data-counter="{{ $websiteSettings['stat_2_number'] ?? ($page?->metadata['stat_2_number'] ?? '500') }}"
                     >
-                      {{ $page?->metadata['stat_2_number'] ?? ($websiteSettings['stat_2_number'] ?? '500') }}
+                      {{ $websiteSettings['stat_2_number'] ?? ($page?->metadata['stat_2_number'] ?? '500') }}
                     </span>
-                    {{ $page?->metadata['stat_2_suffix'] ?? ($websiteSettings['stat_2_suffix'] ?? '+') }}
+                    {{ $websiteSettings['stat_2_suffix'] ?? ($page?->metadata['stat_2_suffix'] ?? '+') }}
                   </span>
                   <p
                     class="mt-2 mb-3 h6 font-semibold text-black/90 c-hover group-hover:text-black group-focus:text-black"
                   >
-                    {{ $page?->metadata['stat_2_title'] ?? ($websiteSettings['stat_2_title'] ?? 'Dự án đã hoàn thành') }}
+                    {{ $websiteSettings['stat_2_title'] ?? ($page?->metadata['stat_2_title'] ?? 'Dự án đã hoàn thành') }}
                   </p>
                   <p
                     class="leading-relaxed text-sm text-gray-600 group-hover:text-black group-focus:text-black"
                   >
-                    {!! $page?->metadata['stat_2_desc'] ?? ($websiteSettings['stat_2_desc'] ?? 'Hơn 500+ hồ sơ pháp lý, đề án và công trình xử lý môi trường được nghiệm thu đúng hạn, đảm bảo 100% tuân thủ quy định pháp luật BVMT hiện hành.') !!}
+                    {!! $websiteSettings['stat_2_desc'] ?? ($page?->metadata['stat_2_desc'] ?? 'Hơn 500+ hồ sơ pháp lý, đề án và công trình xử lý môi trường được nghiệm thu đúng hạn, đảm bảo 100% tuân thủ quy định pháp luật BVMT hiện hành.') !!}
                   </p>
                 </div>
                 <div
@@ -236,21 +236,21 @@
                   >
                     <span
                       class="counter text-left w-fit inline-block tracking-tight"
-                      data-counter="{{ $page?->metadata['stat_3_number'] ?? ($websiteSettings['stat_3_number'] ?? '30') }}"
+                      data-counter="{{ $websiteSettings['stat_3_number'] ?? ($page?->metadata['stat_3_number'] ?? '30') }}"
                     >
-                      {{ $page?->metadata['stat_3_number'] ?? ($websiteSettings['stat_3_number'] ?? '30') }}
+                      {{ $websiteSettings['stat_3_number'] ?? ($page?->metadata['stat_3_number'] ?? '30') }}
                     </span>
-                    {{ $page?->metadata['stat_3_suffix'] ?? ($websiteSettings['stat_3_suffix'] ?? '+') }}
+                    {{ $websiteSettings['stat_3_suffix'] ?? ($page?->metadata['stat_3_suffix'] ?? '+') }}
                   </span>
                   <p
                     class="mt-2 mb-3 h6 font-semibold text-black/90 c-hover group-hover:text-black group-focus:text-black"
                   >
-                    {{ $page?->metadata['stat_3_title'] ?? ($websiteSettings['stat_3_title'] ?? 'Chuyên gia & Kỹ sư') }}
+                    {{ $websiteSettings['stat_3_title'] ?? ($page?->metadata['stat_3_title'] ?? 'Chuyên gia & Kỹ sư') }}
                   </p>
                   <p
                     class="leading-relaxed text-sm text-gray-600 group-hover:text-black group-focus:text-black"
                   >
-                    {!! $page?->metadata['stat_3_desc'] ?? ($websiteSettings['stat_3_desc'] ?? 'Đội ngũ chuyên gia, kỹ sư công nghệ môi trường giàu kinh nghiệm, tận tâm, nhiệt huyết và luôn đặt uy tín, trách nhiệm lên hàng đầu.') !!}
+                    {!! $websiteSettings['stat_3_desc'] ?? ($page?->metadata['stat_3_desc'] ?? 'Đội ngũ chuyên gia, kỹ sư công nghệ môi trường giàu kinh nghiệm, tận tâm, nhiệt huyết và luôn đặt uy tín, trách nhiệm lên hàng đầu.') !!}
                   </p>
                 </div>
               </div>

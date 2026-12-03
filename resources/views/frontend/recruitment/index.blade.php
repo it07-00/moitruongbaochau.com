@@ -514,7 +514,7 @@
                 class="font-bold text-2xl md:text-3xl lg:text-4xl text-gray-900 leading-tight"
               >
                 Môi Trường Bảo Châu – Đồng Hành Cùng Hơn
-                <span class="text-primary">500+ Doanh Nghiệp</span>
+                <span class="text-primary">{{ $websiteSettings['stat_4_number'] ?? '800' }}{{ $websiteSettings['stat_4_suffix'] ?? '+' }} Doanh Nghiệp</span>
               </h2>
             </div>
 
