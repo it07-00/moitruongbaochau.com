@@ -143,7 +143,7 @@
                     class="pt-6 mt-10 flex flex-col sm:flex-row items-center justify-between gap-5 text-gray-900"
                   >
                     <!-- Left: Social Share Buttons -->
-                    <div class="flex items-center gap-3.5 flex-wrap">
+                    <div class="flex items-center gap-4 flex-wrap">
                       @php
                         $shareUrl = url()->current();
                       @endphp

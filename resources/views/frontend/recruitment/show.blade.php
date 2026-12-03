@@ -178,19 +178,21 @@
                   @endif
 
                   <!-- Job Showcase Image -->
+                  @if(filled($job->thumbnail))
                   <div
-                    class="my-10 lg:my-14 rounded-3xl overflow-hidden shadow-xl border border-black/5"
+                    class="my-8 rounded-3xl overflow-hidden shadow-xl border border-black/5"
                   >
                     <x-frontend.image
                       width="1024"
                       height="572"
-                      src="{{ str_starts_with($job->thumbnail ?? '', 'http') ? $job->thumbnail : (str_starts_with($job->thumbnail ?? '', 'uploads/') ? asset('storage/'.$job->thumbnail) : asset('assets/images/'.($job->thumbnail ?: 'Bai-Dang-Bao-Chau-1024x572.png'))) }}"
+                      src="{{ str_starts_with($job->thumbnail, 'http') ? $job->thumbnail : (str_starts_with($job->thumbnail, 'uploads/') ? asset('storage/'.$job->thumbnail) : asset('assets/images/'.$job->thumbnail)) }}"
                       class="w-full h-auto object-cover"
                       alt="{{ $job->title }}"
                       loading="lazy"
                       decoding="async"
                      />
                   </div>
+                  @endif
 
                   <!-- 2. Mô tả công việc chi tiết -->
                   <div>
@@ -246,7 +248,7 @@
                     class="pt-4 mt-6 flex flex-col sm:flex-row items-center justify-between gap-5 text-gray-900"
                   >
                     <!-- Left: Social Share Buttons -->
-                    <div class="flex items-center gap-3.5 flex-wrap">
+                    <div class="flex items-center gap-4 flex-wrap">
                       @php
                         $shareUrl = url()->current();
                       @endphp
@@ -254,13 +256,13 @@
                         class="font-extrabold text-sm sm:text-base uppercase tracking-wider text-gray-900"
                         >CHIA SẺ:</span
                       >
-                      <div class="flex items-center gap-2 sm:gap-2.5 flex-wrap">
+                      <div class="flex items-center gap-2 sm:gap-3 flex-wrap">
                         <!-- Facebook -->
                         <a
                           href="https://www.facebook.com/sharer/sharer.php?u={{ urlencode($shareUrl) }}"
                           target="_blank"
                           rel="noopener noreferrer"
-                          class="p-2.5 rounded-xl text-black hover:text-primary hover:bg-primary/10 flex items-center justify-center transition-all duration-200 active:scale-90"
+                          class="p-2 rounded-xl text-black hover:text-primary hover:bg-primary/10 flex items-center justify-center transition-all duration-200 active:scale-90"
                           title="Chia sẻ lên Facebook"
                         >
                           <svg
@@ -275,7 +277,7 @@
                         <!-- Print -->
                         <button
                           onclick="window.print()"
-                          class="p-2.5 rounded-xl text-black hover:text-primary hover:bg-primary/10 flex items-center justify-center transition-all duration-200 active:scale-90 cursor-pointer"
+                          class="p-2 rounded-xl text-black hover:text-primary hover:bg-primary/10 flex items-center justify-center transition-all duration-200 active:scale-90 cursor-pointer"
                           title="In thông tin tuyển dụng"
                         >
                           <svg
@@ -298,7 +300,7 @@
                             navigator.clipboard.writeText('{{ $shareUrl }}');
                             alert('Đã sao chép liên kết tuyển dụng: {{ $shareUrl }}');
                           "
-                          class="p-2.5 rounded-xl text-black hover:text-primary hover:bg-primary/10 flex items-center justify-center transition-all duration-200 active:scale-90 cursor-pointer"
+                          class="p-2 rounded-xl text-black hover:text-primary hover:bg-primary/10 flex items-center justify-center transition-all duration-200 active:scale-90 cursor-pointer"
                           title="Sao chép liên kết"
                         >
                           <svg
