@@ -678,7 +678,7 @@
                         >
                           <a
                             href="{{ route('projects.index', ['category' => $proj->category]) }}"
-                            class="term btn btn-secondary-2 flex-0! py-1! px-3! text-[12px]! rounded-full hover:bg-primary hover:text-white transition-colors"
+                            class="term btn btn-secondary-2 flex-0! py-1! px-3! text-[12px]! rounded-full transition-colors"
                             title="Xem các dự án {{ $proj->category_label }}"
                           >
                             {{ $proj->category_label }}

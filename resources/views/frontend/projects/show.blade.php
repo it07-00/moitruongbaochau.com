@@ -33,7 +33,7 @@
                   @if($project->category)
                     <a
                       href="{{ route('projects.index', ['category' => $project->category]) }}"
-                      class="term btn btn-secondary-2 flex-0! py-1! px-3.5! text-[12px]! rounded-full font-bold hover:bg-primary hover:text-white transition-colors"
+                      class="term btn btn-secondary-2 flex-0! py-1! px-3.5! text-[12px]! rounded-full font-bold transition-colors"
                     >
                       {{ $project->category_label }}
                     </a>

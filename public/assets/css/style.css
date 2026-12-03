@@ -623,6 +623,20 @@ nav#main-nav,
   transform: translateX(3px) !important;
 }
 
+/* Category Term Badge Hover (Clean Brand Green) */
+a.term.btn.btn-secondary-2 {
+  background-color: #ecfdf5 !important;
+  color: #047857 !important;
+  border-color: #a7f3d0 !important;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease !important;
+}
+a.term.btn.btn-secondary-2:hover,
+a.term.btn.btn-secondary-2:focus-visible {
+  background-color: #0c8e39 !important;
+  color: #ffffff !important;
+  border-color: #0c8e39 !important;
+}
+
 /* Search Dropdown Pane */
 .masthead .dropdown-search {
   position: relative !important;
