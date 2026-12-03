@@ -50,7 +50,7 @@
         </section>
 
         <!-- SECTION 1: TẠI SAO CHỌN MÔI TRƯỜNG BẢO CHÂU (WHY JOIN US) -->
-        <section class="section section-benefits py-10 lg:py-16 relative overflow-hidden">
+        <section class="section section-benefits py-10 relative overflow-hidden">
           <div class="container px-3 sm:px-4 mx-auto relative z-10">
             <div class="text-center max-w-3xl mx-auto mb-10 lg:mb-14">
               <!-- Subtitle Badge Chuẩn AGENTS.md -->
@@ -188,7 +188,7 @@
         </section>
 
         <!-- SECTION 2: VỊ TRÍ ĐANG TUYỂN DỤNG (JOB OPENINGS TABLE LIST) -->
-        <section id="vi-tri-tuyen-dung" class="section section-jobs py-12 lg:py-20 relative overflow-hidden bg-gray-50/30">
+        <section id="vi-tri-tuyen-dung" class="section section-jobs py-10 relative overflow-hidden bg-gray-50/30">
           <div class="container px-3 sm:px-4 mx-auto relative z-10 max-w-7xl">
             <!-- Header Title Chuẩn AGENTS.md -->
             <div class="text-center max-w-3xl mx-auto mb-10 sm:mb-14">
@@ -277,7 +277,7 @@
         </section>
 
         <!-- SECTION 3: QUY TRÌNH TUYỂN DỤNG (RECRUITMENT PROCESS) -->
-        <section class="section section-process py-10 lg:py-16 relative overflow-hidden">
+        <section class="section section-process py-10 relative overflow-hidden">
           <div class="container px-3 sm:px-4 mx-auto relative z-10">
             <div class="text-center max-w-3xl mx-auto mb-10 lg:mb-14">
               <!-- Subtitle Badge Chuẩn AGENTS.md -->
@@ -366,7 +366,7 @@
         </section>
 
         <!-- SECTION 4: FORM ỨNG TUYỂN & LIÊN HỆ PHÒNG NHÂN SỰ -->
-        <section id="form-ung-tuyen" class="section section-apply py-12 lg:py-20 relative overflow-hidden bg-gray-50/70">
+        <section id="form-ung-tuyen" class="section section-apply py-10 relative overflow-hidden bg-gray-50/70">
           <div class="container px-3 sm:px-4 mx-auto relative z-10 max-w-7xl">
             <div class="flex flex-col lg:flex-row gap-8 lg:gap-12 items-start w-full">
               <!-- Left Info Column -->
@@ -490,7 +490,7 @@
         <!-- SECTION 5: SLIDER ĐỐI TÁC KHÁCH HÀNG (CHUẨN AGENTS.MD 2 HÀNG LOGO CHẠY VÔ TẬN) -->
         <section
           id="section-partners"
-          class="section section-partners partners py-10 lg:py-20 bg-gray-50/70 border-t border-gray-100 overflow-hidden"
+          class="section section-partners partners py-10 bg-gray-50/70 border-t border-gray-100 overflow-hidden"
         >
           <div class="container px-3 mx-auto">
             <div class="flex flex-col items-center text-center mb-8 lg:mb-12">

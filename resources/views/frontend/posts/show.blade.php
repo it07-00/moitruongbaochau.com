@@ -258,7 +258,7 @@
   </section>
 
   <!-- SECTION: BÀI VIẾT LIÊN QUAN (CHUẨN 100% CẤU TRÚC SERVICE-DETAIL) -->
-  <section class="section section-related py-10 lg:py-16 relative overflow-hidden">
+  <section class="section section-related py-10 relative overflow-hidden">
     <div class="container px-3 sm:px-4 mx-auto relative z-10">
       <!-- Header Section -->
       <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-8 lg:mb-12 gap-4">

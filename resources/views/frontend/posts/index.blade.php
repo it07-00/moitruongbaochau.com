@@ -5,7 +5,7 @@
         
 
         <!-- BLOG SECTION (CHUẨN 100% BỐ CỤC TRANG CHỦ INDEX.HTML) -->
-        <section class="section section-home section-blog recent_post pt-10 pb-8 lg:pt-14 lg:pb-16">
+        <section class="section section-home section-blog recent_post pt-8 pb-8 lg:pb-12">
           <div class="container px-3 mx-auto">
             <div class="all_title_recent_post flex flex-row flex-wrap items-center justify-between gap-6 mb-8 lg:mb-12">
               <div class="title_top">
@@ -60,7 +60,7 @@
         </section>
 
         <!-- NEWSLETTER SUBSCRIPTION SECTION -->
-        <section class="section relative pb-16 lg:pb-24">
+        <section class="section relative pb-10 lg:pb-12">
           <div class="container px-3 mx-auto">
             <div
               class="card-item relative glass-effect border border-black/8 bg-white/95 rounded-3xl p-8 lg:p-12 shadow-sm text-center max-w-4xl mx-auto overflow-hidden"

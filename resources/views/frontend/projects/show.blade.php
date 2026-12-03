@@ -6,7 +6,7 @@
 
         <!-- PROJECT DETAIL HERO HEADER (2-COLUMN SPLIT) -->
         <section
-          class="section relative pt-6 pb-10 lg:pt-10 lg:pb-14 overflow-hidden"
+          class="section relative pt-6 pb-6 lg:pb-8 overflow-hidden"
         >
           <div class="container px-3 mx-auto">
             <!-- Breadcrumb -->
@@ -115,7 +115,7 @@
         </section>
 
         <!-- MAIN ARTICLE CONTENT & SIDEBAR SECTION -->
-        <section class="section relative pb-16 lg:pb-24">
+        <section class="section relative pb-8 lg:pb-12">
           <div class="container px-3 mx-auto">
             <div
               class="grid grid-cols-1 lg:grid-cols-3 gap-8 xl:gap-14 items-start w-full"
@@ -420,7 +420,7 @@
 
         <!-- RELATED PROJECTS SECTION -->
         <section
-          class="section relative py-12 lg:py-18 bg-white/40 glass-effect border-t border-black/5"
+          class="section relative py-10 bg-white/40 glass-effect border-t border-black/5"
         >
           <div class="container px-3 mx-auto">
             <div
@@ -560,7 +560,7 @@
         </section>
 
         <!-- CTA SECTION CHUẨN QUY CHUẨN DỰ ÁN -->
-        <section id="section-cta" class="section section-cta py-12 lg:py-20">
+        <section id="section-cta" class="section section-cta py-10">
           <div class="container px-3 mx-auto">
             <div
               class="card-item relative glass-effect border border-black/8 bg-white/95 hover:bg-white rounded-3xl p-8 sm:p-12 lg:p-16 shadow-sm hover:shadow-lg transition-all"

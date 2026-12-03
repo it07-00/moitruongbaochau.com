@@ -15,7 +15,7 @@
     ];
 @endphp
 
-<section {{ $attributes->merge(['class' => 'section section-partners py-12 lg:py-20 relative overflow-hidden']) }}>
+<section {{ $attributes->merge(['class' => 'section section-partners py-10 relative overflow-hidden']) }}>
     <div class="container px-3 mx-auto">
         <div class="text-center mb-8 lg:mb-12">
             <x-theme.badge text="Đối tác tin cậy" class="justify-center" />

@@ -1,7 +1,7 @@
 @extends('frontend.layouts.app')
 
 @section('content')
-<section class="section py-12 lg:py-20" aria-labelledby="capability-profile-title">
+<section class="section py-10" aria-labelledby="capability-profile-title">
     <div class="container px-3 mx-auto">
         <nav class="text-sm text-gray-600 mb-6" aria-label="Đường dẫn trang">
             <a href="{{ route('home') }}">Trang chủ</a>

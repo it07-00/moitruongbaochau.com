@@ -3,7 +3,7 @@
 @section('content')
         <!-- SECTION: LIÊN HỆ TƯ VẤN (Theo đúng layout chuẩn thiết kế) -->
         <section
-          class="section-contact-main pt-10 pb-8 lg:pt-16 lg:pb-16 relative overflow-hidden"
+          class="section-contact-main pt-8 pb-8 lg:pb-12 relative overflow-hidden"
         >
           <div class="container px-3 sm:px-4 mx-auto relative z-10">
             <!-- Header Section: Subtitle badge & Main Heading -->
@@ -199,7 +199,7 @@
 
         <!-- SECTION: THÔNG TIN TRỤ SỞ & BẢN ĐỒ GOOGLE MAPS -->
         <section
-          class="section-map-info py-12 lg:py-20 bg-gray-50/70 border-t border-b border-gray-100 relative"
+          class="section-map-info py-10 bg-gray-50/70 border-t border-b border-gray-100 relative"
         >
           <div class="container px-3 sm:px-4 mx-auto relative z-10">
             <!-- Section Header Badge & Heading -->

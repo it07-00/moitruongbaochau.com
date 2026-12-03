@@ -6,7 +6,7 @@
 
         <!-- HERO / PAGE TITLE & BREADCRUMB -->
         <section
-          class="section relative pt-8 pb-12 lg:pt-14 lg:pb-16 overflow-hidden"
+          class="section relative pt-6 pb-8 overflow-hidden"
         >
           <div class="container px-3 mx-auto">
             <div class="max-w-4xl mx-auto text-center">
@@ -44,7 +44,7 @@
         </section>
 
         <!-- STATS COUNTER SECTION -->
-        <section class="section relative pb-12 lg:pb-16">
+        <section class="section relative pb-8 lg:pb-12">
           <div class="container px-3 mx-auto">
             <div
               class="cards grid grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-6"
@@ -129,7 +129,7 @@
 
         <!-- PROJECT FILTER & LIST GRID SECTION (3x3 TABS & FULL-WIDTH GRID) -->
         <section
-          class="section relative pb-16 lg:pb-24"
+          class="section relative pb-10 lg:pb-12"
           id="section-project-grid"
         >
           <div
@@ -339,7 +339,7 @@
 
         <!-- PROJECT WORKFLOW / PROCESS SECTION -->
         <section
-          class="section relative py-16 lg:py-24 bg-white/60 glass-effect border-y border-black/5"
+          class="section relative py-10 bg-white/60 glass-effect border-y border-black/5"
         >
           <div class="container px-3 mx-auto">
             <div class="max-w-3xl mx-auto text-center mb-12 lg:mb-16">
@@ -476,7 +476,7 @@
         @endphp
         <section
           id="section-partners"
-          class="section section-partners partners py-10 lg:py-20 bg-gray-50/70 border-t border-gray-100 overflow-hidden"
+          class="section section-partners partners py-10 bg-gray-50/70 border-t border-gray-100 overflow-hidden"
         >
           <div class="container px-3 mx-auto">
             <div class="flex flex-col items-center text-center mb-8 lg:mb-12">
@@ -556,7 +556,7 @@
         @endif
 
         <!-- CTA SECTION CHUẨN QUY CHUẨN DỰ ÁN -->
-        <section id="section-cta" class="section section-cta py-12 lg:py-20">
+        <section id="section-cta" class="section section-cta py-10">
           <div class="container px-3 mx-auto">
             <div
               class="card-item relative glass-effect border border-black/8 bg-white/95 hover:bg-white rounded-3xl p-8 sm:p-12 lg:p-16 shadow-sm hover:shadow-lg transition-all"

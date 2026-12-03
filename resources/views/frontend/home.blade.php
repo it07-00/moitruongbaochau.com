@@ -95,7 +95,7 @@
 
         </section>
         <section id="section-db7ea4e65d" class="home-about relative overflow-hidden">
-          <div class="container px-3 mx-auto relative py-10 lg:py-20">
+          <div class="container px-3 mx-auto relative py-10">
             <div
               class="home-about-grid grid lg:grid-cols-2 grid-cols-1 gap-12 items-center mb-6 md:mb-0"
             >
@@ -259,7 +259,7 @@
         </section>
         <section
           id="section-4bdc829f17"
-          class="section section-core-services section-services-bg pt-10 pb-20 md:pb-28 lg:pt-20 lg:pb-40"
+          class="section section-core-services section-services-bg py-10"
         >
           <div class="container px-3 mx-auto z-2 relative">
             <div class="inline-flex items-center gap-2 lg:gap-3 mb-3 lg:mb-4">
@@ -515,7 +515,7 @@
         <!-- PROJECT FILTER & LIST GRID SECTION (3x3 TABS & FULL-WIDTH GRID ĐỒNG BỘ TRANG DỰ ÁN) -->
         <section
           id="section-2e070d0c2f"
-          class="section section-projects py-10 lg:py-20"
+          class="section section-projects py-10"
         >
           <div class="container px-3 mx-auto z-2 relative">
             <div class="w-full text-center max-w-4xl mx-auto">
@@ -776,7 +776,7 @@
         </section>
         <section
           id="section-de0db3881d"
-          class="section section-recent-posts py-10 lg:py-20"
+          class="section section-recent-posts py-10"
           data-categories="[5,6,12]"
           data-limit="6"
           data-title-tag="p"
@@ -883,7 +883,7 @@
         </section>
         <section
           id="section-cb80cc5ab6"
-          class="section section-feedback py-10 lg:py-20"
+          class="section section-feedback py-10"
         >
           <div class="container px-3 mx-auto">
             <div class="inline-flex items-center gap-2 lg:gap-3 mb-3 lg:mb-4">
@@ -1002,7 +1002,7 @@
         <!-- PARTNERS & CLIENTS SECTION -->
         <section
           id="section-partners"
-          class="section section-partners partners py-10 lg:py-20"
+          class="section section-partners partners py-10"
         >
           <div class="container px-3 mx-auto">
             <div class="inline-flex items-center gap-2 lg:gap-3 mb-3 lg:mb-4">
@@ -1111,7 +1111,7 @@
             </div>
           </div>
         </section>
-        <section id="section-5021941492" class="section section-cta py-20">
+        <section id="section-5021941492" class="section section-cta py-10">
           <div class="container px-3 mx-auto flex flex-col items-center">
             <p class="h2 font-bold leading-tight mb-8 sm:mb-12 text-center">
               Luôn sẵn sàng

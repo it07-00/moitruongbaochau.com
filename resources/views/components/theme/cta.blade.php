@@ -5,7 +5,7 @@
     'phone' => null,
 ])
 
-<section id="section-cta" {{ $attributes->merge(['class' => 'section section-cta py-12 lg:py-20']) }}>
+<section id="section-cta" {{ $attributes->merge(['class' => 'section section-cta py-10']) }}>
     <div class="container px-3 mx-auto">
         <div class="service-cta-card border border-black/8 bg-white/80 shadow-lg backdrop-blur-md">
             <div>

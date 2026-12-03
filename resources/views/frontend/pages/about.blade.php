@@ -4,7 +4,7 @@
     <div id="content" class="site-content">
       <div id="primary" class="content-area">
         <!-- ABOUT HERO SECTION -->
-        <section class="section section-about py-12 lg:py-20 overflow-hidden">
+        <section class="section section-about py-10 overflow-hidden">
           <div class="container px-3 mx-auto">
             <div class="about-intro-grid grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
               <div class="about-intro-copy lg:col-span-6 order-2 lg:order-1">
@@ -58,7 +58,7 @@
         </section>
 
         <!-- VISION & MISSION SECTION -->
-        <section class="section section-base py-12 lg:py-20 bg-gray-50/70 border-y border-gray-100 overflow-hidden">
+        <section class="section section-base py-10 bg-gray-50/70 border-y border-gray-100 overflow-hidden">
           <div class="container px-3 mx-auto">
             <div class="grid grid-cols-1 lg:grid-cols-5 gap-10 lg:gap-14 items-start">
               <div class="lg:col-span-2">
@@ -161,7 +161,7 @@
         <!-- ORGANIZATIONAL STRUCTURE SECTION (SƠ ĐỒ TỔ CHỨC) -->
         <section
           id="section-org-chart"
-          class="section section-org py-12 lg:py-20 bg-white/60 overflow-hidden"
+          class="section section-org py-10 bg-white/60 overflow-hidden"
         >
           <div class="container px-3 mx-auto">
             <!-- Header Section -->
@@ -567,7 +567,7 @@
           </div>
         </section>
         <!-- TIMELINE SECTION (HÀNH TRÌNH PHÁT TRIỂN) -->
-        <div class="section-history py-12 lg:py-20 overflow-hidden">
+        <div class="section-history py-10 overflow-hidden">
           <div class="container px-3 mx-auto">
             <div class="flex flex-col items-center mb-8 lg:mb-12">
               <div class="inline-flex items-center gap-2 lg:gap-3 mb-3 lg:mb-4">
@@ -643,7 +643,7 @@
         </div>
 
         <!-- PARTNERS & CLIENTS MARQUEE SLIDER SECTION -->
-        <section id="section-partners" class="section section-partners partners py-10 lg:py-20 bg-gray-50/70 border-t border-gray-100 overflow-hidden">
+        <section id="section-partners" class="section section-partners partners py-10 bg-gray-50/70 border-t border-gray-100 overflow-hidden">
           <div class="container px-3 mx-auto">
             <div class="flex flex-col items-center text-center mb-8 lg:mb-12">
               <div class="inline-flex items-center gap-2 lg:gap-3 mb-3 lg:mb-4">

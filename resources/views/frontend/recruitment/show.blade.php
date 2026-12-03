@@ -2,7 +2,7 @@
 
 @section('content')
         <!-- HERO SECTION: JOB HEADER & FEATURED IMAGE -->
-        <section class="section section-hero pt-24 sm:pt-28 pb-8 lg:pb-12 relative z-10">
+        <section class="section section-hero pt-8 pb-6 lg:pb-8 relative z-10">
           <div class="container px-3 mx-auto">
             <div class="max-w-4xl mx-auto text-center mb-8 lg:mb-12">
               <!-- Subtitle Badge Chuẩn AGENTS.md -->
@@ -92,7 +92,7 @@
         </section>
 
         <!-- STATISTICS / JOB SPECS SECTION -->
-        <section class="section relative pb-12 lg:pb-16">
+        <section class="section relative pb-8 lg:pb-12">
           <div class="container px-3 mx-auto">
             <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-6 w-full">
               <div
@@ -151,7 +151,7 @@
         </section>
 
         <!-- MAIN ARTICLE CONTENT & SIDEBAR SECTION -->
-        <section class="section relative pb-16 lg:pb-24">
+        <section class="section relative pb-10 lg:pb-12">
           <div class="container px-3 mx-auto">
             <div
               class="grid grid-cols-1 lg:grid-cols-3 gap-8 xl:gap-14 items-start w-full"
@@ -427,7 +427,7 @@
         </section>
 
         <!-- CTA SECTION CHUẨN QUY CHUẨN DỰ ÁN (GIỐNG PROJECT-DETAIL.HTML) -->
-        <section id="section-cta" class="section section-cta py-12 lg:py-20">
+        <section id="section-cta" class="section section-cta py-10">
           <div class="container px-3 mx-auto">
             <div
               class="card-item relative glass-effect border border-black/8 bg-white/95 hover:bg-white rounded-3xl p-8 sm:p-12 lg:p-16 shadow-sm hover:shadow-lg transition-all"

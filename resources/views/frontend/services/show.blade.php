@@ -5,7 +5,7 @@
 
 
   <!-- MAIN POST CONTENT SECTION (CHÍNH XÁC THEO CẤU TRÚC ẢNH MẪU USER) -->
-  <section class="section singular section-post pb-8 lg:pb-16">
+  <section class="section singular section-post pb-8 lg:pb-12">
     <div class="container px-3 mx-auto">
       <div class="content-all w-full min-w-0">
         <!-- Post Title & Meta Header Block -->
@@ -460,7 +460,7 @@
   </section>
 
   <!-- SECTION: DỊCH VỤ MÔI TRƯỜNG LIÊN QUAN (Xử lý giống chuẩn phần Dự án liên quan) -->
-  <section class="section section-related py-10 lg:py-16 relative overflow-hidden">
+  <section class="section section-related py-10 relative overflow-hidden">
     <div class="container px-3 sm:px-4 mx-auto relative z-10">
       <!-- Header Section -->
       <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-8 lg:mb-12 gap-4">
