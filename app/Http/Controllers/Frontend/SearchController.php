@@ -28,7 +28,15 @@ class SearchController extends Controller
             $like = '%'.$query.'%';
             $services = Service::query()->published()->where(fn ($builder) => $builder->where('name', 'like', $like)->orWhere('short_description', 'like', $like))->limit(10)->get();
             $posts = Post::query()->published()->with(['category', 'author'])->where(fn ($builder) => $builder->where('title', 'like', $like)->orWhere('excerpt', 'like', $like))->limit(10)->get();
-            $projects = Project::query()->published()->where(fn ($builder) => $builder->where('title', 'like', $like)->orWhere('summary', 'like', $like))->limit(10)->get();
+            $projects = Project::query()
+                ->published()
+                ->where(fn ($builder) => $builder
+                    ->where('title', 'like', $like)
+                    ->orWhere('summary', 'like', $like)
+                    ->orWhere('client', 'like', $like)
+                    ->orWhere('location', 'like', $like))
+                ->limit(10)
+                ->get();
         }
 
         $seo = SeoData::forPage('Tìm kiếm', 'Tìm kiếm nội dung trên website Môi Trường Bảo Châu.', route('search'));

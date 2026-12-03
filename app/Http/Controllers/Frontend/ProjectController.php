@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Frontend;
 use App\Http\Controllers\Controller;
 use App\Models\Page;
 use App\Models\PageView;
+use App\Models\Partner;
 use App\Models\Project;
 use App\Support\SeoData;
 use Illuminate\Contracts\View\View;
@@ -39,6 +40,12 @@ class ProjectController extends Controller
 
         $totalProjects = Project::query()->published()->count();
 
+        $partners = Partner::query()
+            ->where('is_active', true)
+            ->where('type', 'partner')
+            ->orderBy('sort_order')
+            ->get();
+
         $page = Page::query()->where('slug', 'du-an')->orWhere('template', 'projects')->first();
 
         PageView::record(
@@ -64,7 +71,7 @@ class ProjectController extends Controller
         );
         $seo = SeoData::withPagination($seo, $projects);
 
-        return view('frontend.projects.index', compact('page', 'projects', 'categories', 'categoryCounts', 'totalProjects', 'categoryFilter', 'seo'));
+        return view('frontend.projects.index', compact('page', 'projects', 'categories', 'categoryCounts', 'totalProjects', 'categoryFilter', 'partners', 'seo'));
     }
 
     public function show(string $slug): View

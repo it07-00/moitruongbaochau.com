@@ -38,6 +38,15 @@ class HomeController extends Controller
             ->orderBy('sort_order')
             ->limit(8)
             ->get();
+
+        if ($services->isEmpty()) {
+            $services = Service::query()
+                ->published()
+                ->select(['id', 'name', 'slug', 'short_description', 'thumbnail', 'icon', 'sort_order'])
+                ->orderBy('sort_order')
+                ->limit(8)
+                ->get();
+        }
         $projects = Project::query()
             ->published()
             ->where('is_featured', true)

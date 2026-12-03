@@ -3,7 +3,9 @@
 namespace Tests\Feature;
 
 use App\ContentStatus;
+use App\Models\Partner;
 use App\Models\Project;
+use App\Models\Service;
 use Illuminate\Foundation\Testing\LazilyRefreshDatabase;
 use Tests\TestCase;
 
@@ -24,6 +26,8 @@ class ProjectRenderTest extends TestCase
     public function test_projects_show_view_renders(): void
     {
         $project = Project::factory()->create([
+            'title' => 'Dự án nhà máy ABC',
+            'client' => 'Công ty ABC',
             'category' => 'giay-phep',
             'content' => null,
             'status' => ContentStatus::Published,
@@ -32,7 +36,56 @@ class ProjectRenderTest extends TestCase
 
         $this->get(route('projects.show', $project->slug))
             ->assertOk()
-            ->assertSee('Giấy phép Môi trường');
+            ->assertSee('Giấy phép Môi trường')
+            ->assertDontSee('BERICAP');
+    }
+
+    public function test_projects_index_renders_partners_from_database(): void
+    {
+        $partner = Partner::create([
+            'name' => 'Đối Tác Kiểm Thử XYZ',
+            'logo' => '1-768x427.png',
+            'type' => 'partner',
+            'is_active' => true,
+            'sort_order' => 1,
+        ]);
+
+        $this->get(route('projects.index'))
+            ->assertOk()
+            ->assertSee($partner->name);
+    }
+
+    public function test_search_matches_project_client_and_location(): void
+    {
+        $project = Project::factory()->create([
+            'title' => 'Dự án xử lý nước thải',
+            'client' => 'Tập đoàn AlphaTech',
+            'location' => 'KCN VSIP Bình Dương',
+            'status' => ContentStatus::Published,
+            'published_at' => now()->subDay(),
+        ]);
+
+        $this->get(route('search', ['q' => 'AlphaTech']))
+            ->assertOk()
+            ->assertSee($project->title);
+
+        $this->get(route('search', ['q' => 'VSIP']))
+            ->assertOk()
+            ->assertSee($project->title);
+    }
+
+    public function test_home_falls_back_to_published_services_when_none_featured(): void
+    {
+        $service = Service::factory()->create([
+            'name' => 'Dịch vụ kiểm thử không nổi bật',
+            'is_featured' => false,
+            'status' => ContentStatus::Published,
+            'published_at' => now()->subDay(),
+        ]);
+
+        $this->get(route('home'))
+            ->assertOk()
+            ->assertSee($service->name);
     }
 
     public function test_home_falls_back_to_published_projects_and_shows_dynamic_counts(): void

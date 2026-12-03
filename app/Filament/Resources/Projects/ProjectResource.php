@@ -187,6 +187,12 @@ class ProjectResource extends Resource
                     ->sortable()
                     ->weight('bold')
                     ->limit(40),
+                TextColumn::make('category')
+                    ->label('Loại hình')
+                    ->formatStateUsing(fn (?string $state): string => Project::categoryLabelFor($state))
+                    ->badge()
+                    ->color('info')
+                    ->sortable(),
                 TextColumn::make('client')
                     ->label('Khách hàng')
                     ->searchable(),
@@ -211,6 +217,9 @@ class ProjectResource extends Resource
                     ->sortable(),
             ])
             ->filters([
+                SelectFilter::make('category')
+                    ->label('Lọc theo loại hình')
+                    ->options(fn (): array => Project::categoryOptions()),
                 SelectFilter::make('status')
                     ->label('Lọc theo trạng thái')
                     ->options(ContentStatus::class),
