@@ -49,7 +49,96 @@
           </div>
         </section>
 
-        <!-- SECTION 1: TẠI SAO CHỌN MÔI TRƯỜNG BẢO CHÂU (WHY JOIN US) -->
+        <!-- SECTION 1: VỊ TRÍ ĐANG TUYỂN DỤNG (JOB OPENINGS TABLE LIST) -->
+        <section id="vi-tri-tuyen-dung" class="section section-jobs py-10 relative overflow-hidden bg-gray-50/30">
+          <div class="container px-3 sm:px-4 mx-auto relative z-10 max-w-7xl">
+            <!-- Header Title Chuẩn AGENTS.md -->
+            <div class="text-center max-w-3xl mx-auto mb-10 sm:mb-14">
+              <div class="inline-flex items-center gap-2 lg:gap-3 mb-3 lg:mb-4">
+                <span class="icon-list-icon">
+                  <x-frontend.image
+                    src="{{ asset("assets/images/asterisk.png") }}"
+                    class="size-5"
+                    width="24"
+                    height="24"
+                    alt="Vị trí tuyển dụng"
+                   />
+                </span>
+                <span
+                  class="icon-list-text bg-linear-to-r from-(--text-color) to-gra-light bg-clip-text text-transparent font-bold uppercase text-xs sm:text-sm tracking-wider"
+                >
+                  CƠ HỘI NGHỀ NGHIỆP
+                </span>
+              </div>
+              <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-black leading-tight">
+                Các vị trí <span class="text-primary">tuyển dụng</span>
+              </h2>
+            </div>
+
+            <!-- Minimalist Jobs Table With Spaced Cards -->
+            <div class="w-full overflow-x-auto pb-4">
+              <table class="w-full text-left" style="min-width: 960px; width: 100%; border-collapse: separate; border-spacing: 0 16px;">
+                <thead>
+                  <tr class="text-black text-base lg:text-lg font-extrabold uppercase tracking-wider">
+                    <th class="py-3 px-6 sm:px-8 font-extrabold text-left" style="width: 38%;">Vị trí</th>
+                    <th class="py-3 px-6 font-extrabold text-center" style="width: 16%;">Hình thức</th>
+                    <th class="py-3 px-6 font-extrabold text-center" style="width: 18%;">Địa điểm làm việc</th>
+                    <th class="py-3 px-6 font-extrabold text-center" style="width: 14%;">Hạn nộp</th>
+                    <th class="py-3 px-6 sm:px-8 font-extrabold text-right" style="width: 14%;">Ứng tuyển</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  @forelse($jobs as $job)
+                  <tr class="card-row bg-white hover:bg-emerald-50/40 transition-all shadow-xs hover:shadow-md">
+                    <td class="py-5 sm:py-6 px-6 sm:px-8 font-bold text-lg sm:text-xl text-black rounded-l-2xl border-y border-l border-black/10">
+                      <a href="{{ route('recruitment.show', $job->slug) }}" class="hover:text-primary transition-colors inline-block">
+                        {{ $job->title }}
+                      </a>
+                    </td>
+                    <td class="py-5 sm:py-6 px-6 text-center text-base sm:text-lg font-medium text-black border-y border-black/10">
+                      {{ $job->employment_type ?? 'Toàn thời gian' }}
+                    </td>
+                    <td class="py-5 sm:py-6 px-6 text-center text-base sm:text-lg text-black border-y border-black/10">
+                      <div class="inline-flex items-center gap-2 justify-center">
+                        <svg width="18" height="18" style="width: 18px; height: 18px; min-width: 18px; min-height: 18px;" class="text-primary shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z" />
+                        </svg>
+                        <span class="font-medium">{{ $job->location ?? 'TP. HCM' }}</span>
+                      </div>
+                    </td>
+                    <td class="py-5 sm:py-6 px-6 text-center text-base sm:text-lg font-medium text-black border-y border-black/10">
+                      {{ $job->expires_at ? $job->expires_at->format('d/m/Y') : 'Đang nhận hồ sơ' }}
+                    </td>
+                    <td class="py-5 sm:py-6 px-6 sm:px-8 text-right rounded-r-2xl border-y border-r border-black/10">
+                      <a
+                        href="{{ route('recruitment.show', $job->slug) }}"
+                        class="inline-flex items-center justify-center border-2 border-primary text-primary hover:bg-primary hover:text-white rounded-2xl px-6 sm:px-8 py-2 sm:py-2.5 text-sm sm:text-base font-bold transition-all whitespace-nowrap shadow-xs hover:shadow-md"
+                      >
+                        Ứng tuyển
+                      </a>
+                    </td>
+                  </tr>
+                  @empty
+                  <tr>
+                    <td colspan="5" class="py-12 text-center text-gray-500 font-medium bg-white rounded-2xl border border-black/10">
+                      Hiện tại đang cập nhật các vị trí tuyển dụng mới. Quý ứng viên vui lòng quay lại sau!
+                    </td>
+                  </tr>
+                  @endforelse
+                </tbody>
+              </table>
+
+              @if($jobs->hasPages())
+              <div class="mt-8 flex justify-center">
+                {{ $jobs->links() }}
+              </div>
+              @endif
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 2: TẠI SAO CHỌN MÔI TRƯỜNG BẢO CHÂU (WHY JOIN US) -->
         <section class="section section-benefits py-10 relative overflow-hidden">
           <div class="container px-3 sm:px-4 mx-auto relative z-10">
             <div class="text-center max-w-3xl mx-auto mb-10 lg:mb-14">
@@ -183,95 +272,6 @@
                   </p>
                 </div>
               </div>
-            </div>
-          </div>
-        </section>
-
-        <!-- SECTION 2: VỊ TRÍ ĐANG TUYỂN DỤNG (JOB OPENINGS TABLE LIST) -->
-        <section id="vi-tri-tuyen-dung" class="section section-jobs py-10 relative overflow-hidden bg-gray-50/30">
-          <div class="container px-3 sm:px-4 mx-auto relative z-10 max-w-7xl">
-            <!-- Header Title Chuẩn AGENTS.md -->
-            <div class="text-center max-w-3xl mx-auto mb-10 sm:mb-14">
-              <div class="inline-flex items-center gap-2 lg:gap-3 mb-3 lg:mb-4">
-                <span class="icon-list-icon">
-                  <x-frontend.image
-                    src="{{ asset("assets/images/asterisk.png") }}"
-                    class="size-5"
-                    width="24"
-                    height="24"
-                    alt="Vị trí tuyển dụng"
-                   />
-                </span>
-                <span
-                  class="icon-list-text bg-linear-to-r from-(--text-color) to-gra-light bg-clip-text text-transparent font-bold uppercase text-xs sm:text-sm tracking-wider"
-                >
-                  CƠ HỘI NGHỀ NGHIỆP
-                </span>
-              </div>
-              <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-black leading-tight">
-                Các vị trí <span class="text-primary">tuyển dụng</span>
-              </h2>
-            </div>
-
-            <!-- Minimalist Jobs Table With Spaced Cards -->
-            <div class="w-full overflow-x-auto pb-4">
-              <table class="w-full text-left" style="min-width: 960px; width: 100%; border-collapse: separate; border-spacing: 0 16px;">
-                <thead>
-                  <tr class="text-black text-base lg:text-lg font-extrabold uppercase tracking-wider">
-                    <th class="py-3 px-6 sm:px-8 font-extrabold text-left" style="width: 38%;">Vị trí</th>
-                    <th class="py-3 px-6 font-extrabold text-center" style="width: 16%;">Hình thức</th>
-                    <th class="py-3 px-6 font-extrabold text-center" style="width: 18%;">Địa điểm làm việc</th>
-                    <th class="py-3 px-6 font-extrabold text-center" style="width: 14%;">Hạn nộp</th>
-                    <th class="py-3 px-6 sm:px-8 font-extrabold text-right" style="width: 14%;">Ứng tuyển</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  @forelse($jobs as $job)
-                  <tr class="card-row bg-white hover:bg-emerald-50/40 transition-all shadow-xs hover:shadow-md">
-                    <td class="py-5 sm:py-6 px-6 sm:px-8 font-bold text-lg sm:text-xl text-black rounded-l-2xl border-y border-l border-black/10">
-                      <a href="{{ route('recruitment.show', $job->slug) }}" class="hover:text-primary transition-colors inline-block">
-                        {{ $job->title }}
-                      </a>
-                    </td>
-                    <td class="py-5 sm:py-6 px-6 text-center text-base sm:text-lg font-medium text-black border-y border-black/10">
-                      {{ $job->employment_type ?? 'Toàn thời gian' }}
-                    </td>
-                    <td class="py-5 sm:py-6 px-6 text-center text-base sm:text-lg text-black border-y border-black/10">
-                      <div class="inline-flex items-center gap-2 justify-center">
-                        <svg width="18" height="18" style="width: 18px; height: 18px; min-width: 18px; min-height: 18px;" class="text-primary shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                          <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
-                          <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z" />
-                        </svg>
-                        <span class="font-medium">{{ $job->location ?? 'TP. HCM' }}</span>
-                      </div>
-                    </td>
-                    <td class="py-5 sm:py-6 px-6 text-center text-base sm:text-lg font-medium text-black border-y border-black/10">
-                      {{ $job->expires_at ? $job->expires_at->format('d/m/Y') : 'Đang nhận hồ sơ' }}
-                    </td>
-                    <td class="py-5 sm:py-6 px-6 sm:px-8 text-right rounded-r-2xl border-y border-r border-black/10">
-                      <a
-                        href="{{ route('recruitment.show', $job->slug) }}"
-                        class="inline-flex items-center justify-center border-2 border-primary text-primary hover:bg-primary hover:text-white rounded-2xl px-6 sm:px-8 py-2 sm:py-2.5 text-sm sm:text-base font-bold transition-all whitespace-nowrap shadow-xs hover:shadow-md"
-                      >
-                        Ứng tuyển
-                      </a>
-                    </td>
-                  </tr>
-                  @empty
-                  <tr>
-                    <td colspan="5" class="py-12 text-center text-gray-500 font-medium bg-white rounded-2xl border border-black/10">
-                      Hiện tại đang cập nhật các vị trí tuyển dụng mới. Quý ứng viên vui lòng quay lại sau!
-                    </td>
-                  </tr>
-                  @endforelse
-                </tbody>
-              </table>
-
-              @if($jobs->hasPages())
-              <div class="mt-8 flex justify-center">
-                {{ $jobs->links() }}
-              </div>
-              @endif
             </div>
           </div>
         </section>
