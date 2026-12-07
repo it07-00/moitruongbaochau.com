@@ -11,11 +11,11 @@
             @endif
         </div>
 
-        <h1 class="text-[26px] sm:text-[32px] lg:text-[38px] font-bold leading-[1.25] tracking-[-0.025em] text-gray-900">
+        <h1 class="text-[22px] sm:text-[28px] lg:text-[34px] font-bold leading-[1.25] tracking-[-0.025em] text-gray-900">
             Văn bản pháp luật môi trường
         </h1>
 
-        <p class="mt-3 text-[17px] leading-[1.7] text-gray-700">
+        <p class="mt-3 text-[14px] leading-[1.7] text-gray-700">
             Hệ thống tra cứu Luật Bảo vệ môi trường, Nghị định, Thông tư, QCVN/TCVN và các quy định mới nhất được tổ chức theo cấu trúc cây tài liệu giúp tra cứu nhanh từng Chương, Mục, Điều khoản và tải bản PDF gốc.
         </p>
 
@@ -95,12 +95,12 @@
                                         @endif
                                     </div>
 
-                                    <h3 class="text-[17px] font-bold leading-snug text-gray-900 group-hover:text-[#00b050] transition-colors">
+                                    <h3 class="text-[14px] font-bold leading-snug text-gray-900 group-hover:text-[#00b050] transition-colors">
                                         {{ $doc->title }}
                                     </h3>
 
                                     @if ($doc->excerpt)
-                                        <p class="mt-2 text-[14px] leading-relaxed text-gray-600 line-clamp-2">
+                                        <p class="mt-1.5 text-[12.5px] leading-relaxed text-gray-600 line-clamp-2">
                                             {{ $doc->excerpt }}
                                         </p>
                                     @endif

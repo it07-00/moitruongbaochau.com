@@ -53,11 +53,11 @@
     background-color: #b8c2ba;
 }
 
-/* GitBook (luatmoitruong.vn) Roboto reading typography — pure black text (+2px scale) */
+/* GitBook (luatmoitruong.vn) Roboto reading typography — compact 14px scale */
 .legal-prose {
     color: #000000;
     font-family: var(--font-sans);
-    font-size: 1.125rem;
+    font-size: 0.875rem;
     font-weight: 400;
     line-height: 1.7;
     letter-spacing: 0;
@@ -76,11 +76,11 @@
 
 .legal-prose h2 {
     position: relative;
-    margin-top: 2.35rem;
-    margin-bottom: 0.95rem;
+    margin-top: 2.1rem;
+    margin-bottom: 0.85rem;
     padding-bottom: 0.45rem;
     border-bottom: 1px solid #f3f4f6;
-    font-size: 1.625rem;
+    font-size: 1.375rem;
     font-weight: 700;
     line-height: 1.3;
     letter-spacing: -0.02em;
@@ -89,9 +89,9 @@
 
 .legal-prose h3 {
     position: relative;
-    margin-top: 1.85rem;
-    margin-bottom: 0.75rem;
-    font-size: 1.375rem;
+    margin-top: 1.65rem;
+    margin-bottom: 0.65rem;
+    font-size: 1.125rem;
     font-weight: 600;
     line-height: 1.35;
     letter-spacing: -0.015em;
@@ -99,9 +99,9 @@
 }
 
 .legal-prose h4 {
-    margin-top: 1.45rem;
-    margin-bottom: 0.5rem;
-    font-size: 1.1875rem;
+    margin-top: 1.35rem;
+    margin-bottom: 0.45rem;
+    font-size: 0.9375rem;
     font-weight: 600;
     color: #000000;
 }
@@ -177,7 +177,7 @@
     width: 100%;
     margin: 1.5rem 0;
     border-collapse: collapse;
-    font-size: 1rem;
+    font-size: 0.8125rem;
     line-height: 1.55;
     display: block;
     overflow-x: auto;

@@ -3,7 +3,7 @@
 @section('content')
     <article itemscope itemtype="https://schema.org/Article">
         <!-- Breadcrumb (GitBook style in emerald green) -->
-        <nav aria-label="Breadcrumb" class="mb-3.5 flex flex-wrap items-center gap-1.5 text-[14px] font-medium text-[#00b050]">
+        <nav aria-label="Breadcrumb" class="mb-3.5 flex flex-wrap items-center gap-1.5 text-[12px] font-medium text-[#00b050]">
             <a href="{{ route('legal-documents.index') }}" class="hover:underline">Văn bản pháp luật</a>
             @foreach ($breadcrumbs as $crumb)
                 @if (! $loop->last)
@@ -19,7 +19,7 @@
 
         <!-- Title Row + GitBook Copy Split Button -->
         <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
-            <h1 class="text-[26px] sm:text-[32px] lg:text-[38px] font-bold leading-[1.25] tracking-[-0.025em] text-black" itemprop="headline">
+            <h1 class="text-[22px] sm:text-[28px] lg:text-[34px] font-bold leading-[1.25] tracking-[-0.025em] text-black" itemprop="headline">
                 {{ $document->title }}
             </h1>
 
@@ -61,7 +61,7 @@
 
         <!-- Optional Legal Metadata Pills -->
         @if ($document->document_number || $document->issuing_agency || $document->issued_date || $document->effective_date || $document->effective_status)
-            <div class="mt-4 flex flex-wrap items-center gap-2 border-b border-gray-100 pb-5 text-[13.5px]">
+            <div class="mt-4 flex flex-wrap items-center gap-2 border-b border-gray-100 pb-5 text-[12px]">
                 @if ($document->document_number)
                     <span class="inline-flex items-center gap-1 rounded-lg bg-[#e8f5ee] px-2.5 py-1 font-mono font-semibold text-[#007d37] ring-1 ring-inset ring-[#00b050]/15">
                         Số hiệu: {{ $document->document_number }}
@@ -102,7 +102,7 @@
 
         <!-- Lead Excerpt -->
         @if (filled($document->excerpt))
-            <div class="mt-5 rounded-xl border border-[#00b050]/15 bg-[#e8f5ee]/70 px-6 py-4 text-[17px] leading-[1.7] text-gray-900">
+            <div class="mt-5 rounded-xl border border-[#00b050]/15 bg-[#e8f5ee]/70 px-5 py-3.5 text-[14px] leading-[1.7] text-gray-900">
                 {{ $document->excerpt }}
             </div>
         @endif
@@ -125,11 +125,11 @@
                         <a href="{{ route('legal-documents.show', $child->slug) }}"
                            class="group flex items-center justify-between gap-3 rounded-xl border border-gray-200/90 bg-white px-4 py-3.5 shadow-2xs hover:border-[#00b050]/70 hover:bg-[#e8f5ee]/40 hover:shadow-xs transition-all">
                             <div class="min-w-0">
-                                <div class="truncate text-[16px] font-semibold text-black group-hover:text-[#00b050] transition-colors">
+                                <div class="truncate text-[13.5px] font-semibold text-black group-hover:text-[#00b050] transition-colors">
                                     {{ $child->title }}
                                 </div>
                                 @if ($child->excerpt)
-                                    <p class="mt-1 truncate text-[14px] text-black/75">{{ $child->excerpt }}</p>
+                                    <p class="mt-1 truncate text-[12px] text-black/75">{{ $child->excerpt }}</p>
                                 @endif
                             </div>
                             <svg class="size-4 shrink-0 text-gray-400 group-hover:text-emerald-600 group-hover:translate-x-0.5 transition-all" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -188,8 +188,8 @@
                 @if ($previousDocument)
                     <a href="{{ route('legal-documents.show', $previousDocument->slug) }}"
                        class="group flex flex-col items-start rounded-xl border border-gray-200/90 px-5 py-4 shadow-2xs hover:border-[#00b050] hover:shadow-xs transition-all">
-                        <span class="text-[14px] font-medium text-black/50">← Trang trước</span>
-                        <span class="mt-1 text-[16px] font-semibold text-black group-hover:text-[#00b050] transition-colors line-clamp-1">
+                        <span class="text-[12px] font-medium text-black/50">← Trang trước</span>
+                        <span class="mt-1 text-[13.5px] font-semibold text-black group-hover:text-[#00b050] transition-colors line-clamp-1">
                             {{ $previousDocument->title }}
                         </span>
                     </a>
@@ -200,8 +200,8 @@
                 @if ($nextDocument)
                     <a href="{{ route('legal-documents.show', $nextDocument->slug) }}"
                        class="group flex flex-col items-end rounded-xl border border-gray-200/90 px-5 py-4 text-right shadow-2xs hover:border-[#00b050] hover:shadow-xs transition-all">
-                        <span class="text-[14px] font-medium text-black/50">Trang tiếp →</span>
-                        <span class="mt-1 text-[16px] font-semibold text-black group-hover:text-[#00b050] transition-colors line-clamp-1">
+                        <span class="text-[12px] font-medium text-black/50">Trang tiếp →</span>
+                        <span class="mt-1 text-[13.5px] font-semibold text-black group-hover:text-[#00b050] transition-colors line-clamp-1">
                             {{ $nextDocument->title }}
                         </span>
                     </a>

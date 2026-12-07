@@ -10,7 +10,7 @@
 <li>
     <div class="group flex items-center justify-between gap-1.5 rounded-lg transition-colors {{ $isActive ? 'bg-[#e8f5ee] text-[#00b050]' : 'text-black hover:bg-gray-100/70 hover:text-black' }}">
         <a href="{{ route('legal-documents.show', $doc->slug) }}"
-           class="flex-1 min-w-0 py-2 pl-3 pr-1.5 text-[16px] leading-[24px] whitespace-normal break-words {{ $isActive ? 'font-semibold text-[#00b050]' : ($isExpanded ? 'font-semibold text-[#00b050]' : 'font-normal text-black') }}">
+           class="flex-1 min-w-0 py-1.5 pl-3 pr-1.5 text-[13px] leading-[20px] whitespace-normal break-words {{ $isActive ? 'font-semibold text-[#00b050]' : ($isExpanded ? 'font-semibold text-[#00b050]' : 'font-normal text-black') }}">
             {{ $doc->title }}
         </a>
 

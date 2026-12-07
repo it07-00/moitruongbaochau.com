@@ -37,14 +37,14 @@
                         loading="eager"
                     >
                     <span class="hidden sm:inline-block h-5 w-px bg-gray-200" aria-hidden="true"></span>
-                    <span class="truncate text-[18px] lg:text-[20px] font-semibold leading-[1.25] tracking-[-0.025em] text-black group-hover:text-[#00b050] transition-colors">
+                    <span class="truncate text-[15px] lg:text-[16px] font-semibold leading-[1.25] tracking-[-0.025em] text-black group-hover:text-[#00b050] transition-colors">
                         Pháp luật Môi trường
                     </span>
                 </a>
 
                 <span class="hidden md:inline-block h-4 w-px bg-gray-200" aria-hidden="true"></span>
 
-                <a href="{{ route('home') }}" class="hidden md:inline-flex items-center gap-1.5 text-[14px] font-medium text-black/70 hover:text-[#00b050] transition-colors whitespace-nowrap">
+                <a href="{{ route('home') }}" class="hidden md:inline-flex items-center gap-1.5 text-[13px] font-medium text-black/70 hover:text-[#00b050] transition-colors whitespace-nowrap">
                     <svg class="size-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5 3 12m0 0 7.5-7.5M3 12h18" />
                     </svg>
@@ -54,7 +54,7 @@
 
             <div class="flex items-center gap-2.5">
                 <button type="button" data-legal-search-open
-                    class="flex h-10 w-44 sm:w-72 items-center justify-between gap-2 rounded-xl border border-gray-200 bg-gray-50/80 px-3.5 text-[15px] text-black/60 hover:border-gray-300 hover:bg-white focus:outline-none focus:ring-2 focus:ring-[#00b050]/40 transition-all cursor-pointer">
+                    class="flex h-10 w-44 sm:w-72 items-center justify-between gap-2 rounded-xl border border-gray-200 bg-gray-50/80 px-3.5 text-[13px] text-black/60 hover:border-gray-300 hover:bg-white focus:outline-none focus:ring-2 focus:ring-[#00b050]/40 transition-all cursor-pointer">
                     <span class="flex items-center gap-2 truncate">
                         <svg class="size-4 shrink-0 text-black/50" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                             <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" />
@@ -104,7 +104,7 @@
         <aside class="legal-no-print hidden lg:flex lg:w-80 shrink-0 sticky top-16 h-[calc(100vh-4rem)] flex-col border-r border-gray-200/80 bg-white">
             <nav class="legal-scroll flex-1 overflow-y-auto px-3.5 py-5" aria-label="Cây văn bản pháp luật">
                 <a href="{{ route('legal-documents.index') }}"
-                   class="mb-3.5 flex items-center gap-2.5 rounded-lg px-3 py-2 text-[16px] leading-[24px] transition-colors {{ empty($activeDocumentId) ? 'bg-[#e8f5ee] font-semibold text-[#00b050]' : 'font-medium text-black hover:bg-gray-100/80 hover:text-black' }}">
+                   class="mb-3.5 flex items-center gap-2.5 rounded-lg px-3 py-2 text-[13px] leading-[20px] transition-colors {{ empty($activeDocumentId) ? 'bg-[#e8f5ee] font-semibold text-[#00b050]' : 'font-medium text-black hover:bg-gray-100/80 hover:text-black' }}">
                     <svg class="size-4.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
                         <path stroke-linecap="round" stroke-linejoin="round" d="m2.25 12 8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25" />
                     </svg>
@@ -120,7 +120,7 @@
             </nav>
 
             <div class="border-t border-gray-200/80 p-3.5">
-                <a href="{{ route('contact.index') }}" class="flex items-center justify-between rounded-xl bg-[#e8f5ee] px-4 py-3 text-[15px] font-semibold text-[#007d37] hover:bg-[#d7eee2] transition-colors">
+                <a href="{{ route('contact.index') }}" class="flex items-center justify-between rounded-xl bg-[#e8f5ee] px-4 py-3 text-[13px] font-semibold text-[#007d37] hover:bg-[#d7eee2] transition-colors">
                     <span>Tư vấn pháp lý môi trường</span>
                     <span aria-hidden="true">→</span>
                 </a>
@@ -137,7 +137,7 @@
         <!-- Right On-This-Page TOC Column -->
         <aside class="legal-no-print hidden xl:block w-64 shrink-0 sticky top-16 h-[calc(100vh-4rem)] overflow-y-auto legal-scroll py-11 pr-6">
             <div id="legal-toc-wrapper" class="hidden">
-                <div class="mb-3 flex items-center gap-1.5 text-[14px] font-semibold uppercase tracking-wider text-black/60">
+                <div class="mb-3 flex items-center gap-1.5 text-[11.5px] font-semibold uppercase tracking-wider text-black/60">
                     <svg class="size-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h10.5m-10.5 5.25h16.5" />
                     </svg>

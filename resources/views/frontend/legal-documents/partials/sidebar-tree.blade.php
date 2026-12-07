@@ -7,7 +7,7 @@
 @foreach ($sections as $section)
     <div class="mb-4 last:mb-0">
         @if (filled($section['group']))
-            <div class="mb-2 px-3 text-[13px] font-bold uppercase tracking-wider text-black/50">
+            <div class="mb-2 px-3 text-[11px] font-bold uppercase tracking-wider text-black/50">
                 {{ $section['group'] }}
             </div>
         @endif
