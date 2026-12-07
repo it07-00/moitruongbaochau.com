@@ -7,6 +7,7 @@ use App\Http\Controllers\Frontend\GhgDeclarationController;
 use App\Http\Controllers\Frontend\GhgServiceLandingController;
 use App\Http\Controllers\Frontend\HomeController;
 use App\Http\Controllers\Frontend\LegacyRedirectController;
+use App\Http\Controllers\Frontend\LegalDocumentController;
 use App\Http\Controllers\Frontend\PageController;
 use App\Http\Controllers\Frontend\PostController;
 use App\Http\Controllers\Frontend\ProjectController;
@@ -53,6 +54,13 @@ foreach (Service::DECLARATION_ROUTES as $slug => $routeName) {
 Route::get('/tin-tuc', [PostController::class, 'index'])->name('posts.index');
 Route::get('/tin-tuc/{slug}/tai-lieu.pdf', [PostController::class, 'pdf'])->name('posts.pdf');
 Route::get('/tin-tuc/{slug}', [PostController::class, 'show'])->name('posts.show');
+Route::prefix('/van-ban-phap-luat')->name('legal-documents.')->group(function (): void {
+    Route::get('/', [LegalDocumentController::class, 'index'])->name('index');
+    Route::get('/tim-kiem', [LegalDocumentController::class, 'search'])->middleware('throttle:60,1')->name('search');
+    Route::get('/{slug}/tai-lieu.pdf', [LegalDocumentController::class, 'pdf'])->name('pdf');
+    Route::get('/{slug}.md', [LegalDocumentController::class, 'markdown'])->name('markdown');
+    Route::get('/{slug}', [LegalDocumentController::class, 'show'])->name('show');
+});
 Route::get('/du-an', [ProjectController::class, 'index'])->name('projects.index');
 Route::get('/du-an/{slug}', [ProjectController::class, 'show'])->name('projects.show');
 Route::get('/tuyen-dung', [RecruitmentController::class, 'index'])->name('recruitment.index');

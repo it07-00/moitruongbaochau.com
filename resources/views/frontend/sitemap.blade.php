@@ -4,6 +4,7 @@
     <url><loc>{{ route('about') }}</loc></url>
     <url><loc>{{ route('services.index') }}</loc></url>
     <url><loc>{{ route('posts.index') }}</loc></url>
+    <url><loc>{{ route('legal-documents.index') }}</loc></url>
     <url><loc>{{ route('projects.index') }}</loc></url>
     <url><loc>{{ route('recruitment.index') }}</loc></url>
     <url><loc>{{ route('contact.index') }}</loc></url>
@@ -16,6 +17,9 @@
     @endforeach
     @foreach ($posts as $post)
         <url><loc>{{ $post->canonical_url ?: route('posts.show', $post->slug) }}</loc><lastmod>{{ $post->updated_at->toAtomString() }}</lastmod></url>
+    @endforeach
+    @foreach ($legalDocuments as $legalDocument)
+        <url><loc>{{ $legalDocument->canonical_url ?: route('legal-documents.show', $legalDocument->slug) }}</loc><lastmod>{{ $legalDocument->updated_at->toAtomString() }}</lastmod></url>
     @endforeach
     @foreach ($projects as $project)
         <url><loc>{{ $project->canonical_url ?: route('projects.show', $project->slug) }}</loc><lastmod>{{ $project->updated_at->toAtomString() }}</lastmod></url>

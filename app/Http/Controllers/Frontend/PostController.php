@@ -9,6 +9,7 @@ use App\Models\Post;
 use App\Models\PostCategory;
 use App\Support\SeoData;
 use Illuminate\Contracts\View\View;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use Symfony\Component\HttpFoundation\StreamedResponse;
@@ -44,20 +45,30 @@ class PostController extends Controller
         abort(404);
     }
 
-    public function index(Request $request): View
+    public function index(Request $request): View|RedirectResponse
     {
         $currentCategorySlug = $request->query('category');
+
+        if ($currentCategorySlug === 'van-ban-phap-luat') {
+            return redirect()->route('legal-documents.index', status: 301);
+        }
+
         $currentCategory = $currentCategorySlug
-            ? PostCategory::query()->where('slug', $currentCategorySlug)->first()
+            ? PostCategory::query()
+                ->where('slug', $currentCategorySlug)
+                ->where('slug', '!=', 'van-ban-phap-luat')
+                ->first()
             : null;
 
         $postCategories = PostCategory::query()
             ->where('is_active', true)
+            ->where('slug', '!=', 'van-ban-phap-luat')
             ->orderBy('sort_order')
             ->get();
 
         $posts = Post::query()
             ->published()
+            ->whereDoesntHave('category', fn ($query) => $query->where('slug', 'van-ban-phap-luat'))
             ->when($currentCategory, fn ($query) => $query->where('post_category_id', $currentCategory->id))
             ->with(['category', 'author'])
             ->latest('published_at')
