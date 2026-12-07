@@ -179,19 +179,18 @@
 
                   <!-- Job Showcase Image -->
                   @if(filled($job->thumbnail))
-                  <div
-                    class="my-8 rounded-3xl overflow-hidden shadow-xl border border-black/5"
+                  <figure
+                    class="my-8 rounded-3xl overflow-hidden bg-gray-50/80 shadow-xl border border-black/5 flex items-center justify-center"
                   >
                     <x-frontend.image
-                      width="1024"
-                      height="572"
                       src="{{ str_starts_with($job->thumbnail, 'http') ? $job->thumbnail : (str_starts_with($job->thumbnail, 'uploads/') ? asset('storage/'.$job->thumbnail) : asset('assets/images/'.$job->thumbnail)) }}"
-                      class="w-full h-auto object-cover"
+                      sizes="(min-width: 1024px) 66vw, 100vw"
+                      class="w-full h-auto max-h-[85vh] object-contain mx-auto block"
                       alt="{{ $job->title }}"
                       loading="lazy"
                       decoding="async"
                      />
-                  </div>
+                  </figure>
                   @endif
 
                   <!-- 2. Mô tả công việc chi tiết -->

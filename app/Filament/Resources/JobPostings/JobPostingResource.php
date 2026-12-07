@@ -150,9 +150,8 @@ class JobPostingResource extends Resource
                             ->image()
                             ->disk('public')
                             ->directory('uploads/job-postings')
-                            ->imageAspectRatio('16:9')
-                            ->automaticallyOpenImageEditorForAspectRatio()
                             ->imageEditor()
+                            ->helperText('Giữ nguyên tỷ lệ gốc của ảnh/poster tuyển dụng, không ép cắt 16:9.')
                             ->maxSize(10240),
                         TagsInput::make('tags')
                             ->label('Thẻ nội dung')
