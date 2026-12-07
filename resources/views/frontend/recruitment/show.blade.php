@@ -185,7 +185,8 @@
                     <x-frontend.image
                       src="{{ str_starts_with($job->thumbnail, 'http') ? $job->thumbnail : (str_starts_with($job->thumbnail, 'uploads/') ? asset('storage/'.$job->thumbnail) : asset('assets/images/'.$job->thumbnail)) }}"
                       sizes="(min-width: 1024px) 66vw, 100vw"
-                      class="w-full h-auto max-h-[85vh] object-contain mx-auto block"
+                      class="w-full h-auto object-contain mx-auto block"
+                      style="max-height: 85vh;"
                       alt="{{ $job->title }}"
                       loading="lazy"
                       decoding="async"
