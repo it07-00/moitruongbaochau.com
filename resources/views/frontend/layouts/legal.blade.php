@@ -22,7 +22,7 @@
         <div class="mx-auto flex h-full max-w-[96rem] items-center justify-between gap-4 px-4 sm:px-6">
             <div class="flex min-w-0 items-center gap-3">
                 <button id="legal-sidebar-open" type="button"
-                    class="inline-flex size-10 items-center justify-center border border-gray-200 text-black hover:bg-gray-50 lg:hidden cursor-pointer"
+                    class="inline-flex size-10 items-center justify-center rounded-lg border border-gray-200 text-black hover:bg-gray-50 lg:hidden cursor-pointer"
                     aria-label="Mở danh mục văn bản">
                     <svg class="size-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
@@ -54,14 +54,14 @@
 
             <div class="flex items-center gap-2.5">
                 <button type="button" data-legal-search-open
-                    class="flex h-10 w-44 sm:w-72 items-center justify-between gap-2 border border-gray-200 bg-gray-50/80 px-3.5 text-[15px] text-black/60 hover:border-gray-300 hover:bg-white focus:outline-none focus:ring-2 focus:ring-[#00b050]/40 transition-all cursor-pointer">
+                    class="flex h-10 w-44 sm:w-72 items-center justify-between gap-2 rounded-xl border border-gray-200 bg-gray-50/80 px-3.5 text-[15px] text-black/60 hover:border-gray-300 hover:bg-white focus:outline-none focus:ring-2 focus:ring-[#00b050]/40 transition-all cursor-pointer">
                     <span class="flex items-center gap-2 truncate">
                         <svg class="size-4 shrink-0 text-black/50" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                             <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" />
                         </svg>
                         <span class="truncate">Tìm văn bản...</span>
                     </span>
-                    <kbd class="hidden sm:inline-flex items-center border border-gray-200 bg-white px-1.5 py-0.5 font-mono text-xs font-medium text-black/70">
+                    <kbd class="hidden sm:inline-flex items-center rounded-md border border-gray-200 bg-white px-1.5 py-0.5 font-mono text-xs font-medium text-black/70">
                         Ctrl K
                     </kbd>
                 </button>
@@ -90,7 +90,7 @@
                 ])
             </div>
             <div class="border-t border-gray-200 p-3.5">
-                <a href="{{ route('contact.index') }}" class="flex items-center justify-between bg-[#e8f5ee] px-4 py-3 text-sm font-semibold text-[#007d37] hover:bg-[#d7eee2] transition-colors">
+                <a href="{{ route('contact.index') }}" class="flex items-center justify-between rounded-xl bg-[#e8f5ee] px-4 py-3 text-sm font-semibold text-[#007d37] hover:bg-[#d7eee2] transition-colors">
                     <span>Cần tư vấn hồ sơ môi trường?</span>
                     <span>Liên hệ →</span>
                 </a>
@@ -104,7 +104,7 @@
         <aside class="legal-no-print hidden lg:flex lg:w-80 shrink-0 sticky top-16 h-[calc(100vh-4rem)] flex-col border-r border-gray-200/80 bg-white">
             <nav class="legal-scroll flex-1 overflow-y-auto px-3.5 py-5" aria-label="Cây văn bản pháp luật">
                 <a href="{{ route('legal-documents.index') }}"
-                   class="mb-3.5 flex items-center gap-2.5 px-3 py-2 text-[16px] leading-[24px] transition-colors {{ empty($activeDocumentId) ? 'bg-[#e8f5ee] font-semibold text-[#00b050]' : 'font-medium text-black hover:bg-gray-100/80 hover:text-black' }}">
+                   class="mb-3.5 flex items-center gap-2.5 rounded-lg px-3 py-2 text-[16px] leading-[24px] transition-colors {{ empty($activeDocumentId) ? 'bg-[#e8f5ee] font-semibold text-[#00b050]' : 'font-medium text-black hover:bg-gray-100/80 hover:text-black' }}">
                     <svg class="size-4.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
                         <path stroke-linecap="round" stroke-linejoin="round" d="m2.25 12 8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25" />
                     </svg>
@@ -120,7 +120,7 @@
             </nav>
 
             <div class="border-t border-gray-200/80 p-3.5">
-                <a href="{{ route('contact.index') }}" class="flex items-center justify-between bg-[#e8f5ee] px-4 py-3 text-[15px] font-semibold text-[#007d37] hover:bg-[#d7eee2] transition-colors">
+                <a href="{{ route('contact.index') }}" class="flex items-center justify-between rounded-xl bg-[#e8f5ee] px-4 py-3 text-[15px] font-semibold text-[#007d37] hover:bg-[#d7eee2] transition-colors">
                     <span>Tư vấn pháp lý môi trường</span>
                     <span aria-hidden="true">→</span>
                 </a>
@@ -157,7 +157,7 @@
          aria-label="Tìm kiếm văn bản pháp luật">
         <div id="legal-search-backdrop" class="fixed inset-0 bg-gray-900/45 backdrop-blur-[1px]"></div>
         <div class="fixed inset-x-0 top-12 sm:top-20 mx-auto w-full max-w-2xl px-4">
-            <div class="overflow-hidden border border-gray-200 bg-white shadow-2xl">
+            <div class="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-2xl">
                 <div class="flex items-center gap-3 border-b border-gray-200 px-4 py-3">
                     <svg class="size-5 shrink-0 text-[#00b050]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                         <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" />
@@ -167,7 +167,7 @@
                            autocomplete="off"
                            placeholder="Tìm theo tên văn bản, số hiệu (VD: 46/2026/QH16, 45/2022/NĐ-CP) hoặc điều khoản..."
                            class="w-full border-0 bg-transparent text-sm text-black placeholder:text-black/45 focus:outline-none">
-                    <button id="legal-search-close" type="button" class="border border-gray-200 px-1.5 py-0.5 font-mono text-[11px] font-medium text-black/70 hover:bg-gray-100 cursor-pointer">
+                    <button id="legal-search-close" type="button" class="rounded-md border border-gray-200 px-1.5 py-0.5 font-mono text-[11px] font-medium text-black/70 hover:bg-gray-100 cursor-pointer">
                         ESC
                     </button>
                 </div>

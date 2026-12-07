@@ -8,7 +8,7 @@
 @endphp
 
 <li>
-    <div class="group flex items-center justify-between gap-1.5 transition-colors {{ $isActive ? 'bg-[#e8f5ee] text-[#00b050]' : 'text-black hover:bg-gray-100/70 hover:text-black' }}">
+    <div class="group flex items-center justify-between gap-1.5 rounded-lg transition-colors {{ $isActive ? 'bg-[#e8f5ee] text-[#00b050]' : 'text-black hover:bg-gray-100/70 hover:text-black' }}">
         <a href="{{ route('legal-documents.show', $doc->slug) }}"
            class="flex-1 min-w-0 py-2 pl-3 pr-1.5 text-[16px] leading-[24px] whitespace-normal break-words {{ $isActive ? 'font-semibold text-[#00b050]' : ($isExpanded ? 'font-semibold text-[#00b050]' : 'font-normal text-black') }}">
             {{ $doc->title }}
@@ -19,7 +19,7 @@
                     data-tree-toggle="{{ $listId }}"
                     aria-expanded="{{ $isExpanded ? 'true' : 'false' }}"
                     aria-label="Mở rộng hoặc thu gọn {{ $doc->title }}"
-                    class="mr-1 inline-flex size-7 shrink-0 items-center justify-center transition-colors cursor-pointer {{ $isActive || $isExpanded ? 'text-[#00b050] hover:bg-[#d7eee2]' : 'text-black/60 hover:bg-gray-200/70 hover:text-black' }}">
+                    class="mr-1 inline-flex size-7 shrink-0 items-center justify-center rounded-md transition-colors cursor-pointer {{ $isActive || $isExpanded ? 'text-[#00b050] hover:bg-[#d7eee2]' : 'text-black/60 hover:bg-gray-200/70 hover:text-black' }}">
                 <svg data-tree-chevron class="size-4 transition-transform duration-150 {{ $isExpanded ? 'rotate-90' : '' }}" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
                     <path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5" />
                 </svg>
