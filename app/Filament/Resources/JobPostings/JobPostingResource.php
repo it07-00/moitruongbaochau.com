@@ -87,12 +87,15 @@ class JobPostingResource extends Resource
                         TextInput::make('employment_type')
                             ->label('Hình thức làm việc')
                             ->default('Toàn thời gian')
-                            ->maxLength(255),
+                            ->maxLength(64),
                         Select::make('status')
                             ->label('Trạng thái')
                             ->options(ContentStatus::class)
                             ->default(ContentStatus::Published->value)
                             ->required(),
+                        DateTimePicker::make('published_at')
+                            ->label('Ngày xuất bản')
+                            ->default(now()),
                         DateTimePicker::make('expires_at')
                             ->label('Hạn nộp hồ sơ'),
                         Textarea::make('summary')

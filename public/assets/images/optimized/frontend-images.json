@@ -900,6 +900,28 @@
             "1600": "assets/images/optimized/frontend-6287ce86c94e46d7-1600.webp"
         }
     },
+    "storage/uploads/job-postings/01M97BNCHRPZG4R5DSAF65DEXK.png": {
+        "width": 1600,
+        "height": 900,
+        "variants": {
+            "160": "assets/images/optimized/frontend-6287ce86c94e46d7-160.webp",
+            "480": "assets/images/optimized/frontend-6287ce86c94e46d7-480.webp",
+            "960": "assets/images/optimized/frontend-6287ce86c94e46d7-960.webp",
+            "1536": "assets/images/optimized/frontend-6287ce86c94e46d7-1536.webp",
+            "1600": "assets/images/optimized/frontend-6287ce86c94e46d7-1600.webp"
+        }
+    },
+    "storage/uploads/job-postings/01M97BQSN8J8X971J4MQ861Q5N.png": {
+        "width": 1600,
+        "height": 900,
+        "variants": {
+            "160": "assets/images/optimized/frontend-6287ce86c94e46d7-160.webp",
+            "480": "assets/images/optimized/frontend-6287ce86c94e46d7-480.webp",
+            "960": "assets/images/optimized/frontend-6287ce86c94e46d7-960.webp",
+            "1536": "assets/images/optimized/frontend-6287ce86c94e46d7-1536.webp",
+            "1600": "assets/images/optimized/frontend-6287ce86c94e46d7-1600.webp"
+        }
+    },
     "storage/uploads/partners/1-1-768x427.png": {
         "width": 768,
         "height": 427,
