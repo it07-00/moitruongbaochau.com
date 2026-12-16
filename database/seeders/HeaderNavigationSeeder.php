@@ -113,6 +113,7 @@ class HeaderNavigationSeeder extends Seeder
 
             $news = $roots['posts.index'];
             $legacyUrls = [
+                '/tin-tuc?category=van-ban-phap-luat',
                 '/tin-tuc?category=phap-luat-moi-truong',
                 '/tin-tuc?category=khi-nha-kinh-esg',
                 '/tin-tuc?category=ky-thuat-moi-truong',
@@ -120,8 +121,11 @@ class HeaderNavigationSeeder extends Seeder
             $menu->items()->where('parent_id', $news->id)->whereIn('url', $legacyUrls)
                 ->update(['is_active' => false]);
             foreach (PostCategory::query()->where('is_active', true)->orderBy('sort_order')->get() as $index => $category) {
+                $url = $category->slug === 'van-ban-phap-luat'
+                    ? route('legal-documents.index', absolute: false)
+                    : route('posts.index', ['category' => $category->slug], false);
                 $menu->items()->firstOrCreate(
-                    ['parent_id' => $news->id, 'url' => route('posts.index', ['category' => $category->slug], false)],
+                    ['parent_id' => $news->id, 'url' => $url],
                     ['label' => $category->name, 'sort_order' => $index],
                 );
             }

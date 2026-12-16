@@ -19,6 +19,24 @@ class AutoSeoTest extends TestCase
 {
     use LazilyRefreshDatabase;
 
+    public function test_post_preserves_a_full_length_title_slug_and_seo_fields(): void
+    {
+        $title = str_repeat('Đ', 255);
+        $slug = str_repeat('d', 255);
+        $post = Post::factory()->create([
+            'title' => $title,
+            'slug' => $slug,
+            'meta_title' => $title,
+            'og_title' => $title,
+            'twitter_title' => $title,
+        ])->refresh();
+
+        $this->assertSame($slug, $post->slug);
+        foreach (['title', 'meta_title', 'og_title', 'twitter_title'] as $column) {
+            $this->assertSame($title, $post->{$column});
+        }
+    }
+
     public function test_post_automatically_generates_seo_attributes_when_blank(): void
     {
         $category = PostCategory::factory()->create();

@@ -5,6 +5,7 @@ namespace App\Filament\Resources\Services;
 use App\ContentStatus;
 use App\Filament\Forms\Components\ResourceSharingSection;
 use App\Filament\Forms\Components\SeoSection;
+use App\Filament\Forms\Components\ThumbnailUpload;
 use App\Filament\Resources\Services\Pages\CreateService;
 use App\Filament\Resources\Services\Pages\EditService;
 use App\Filament\Resources\Services\Pages\ListServices;
@@ -15,7 +16,6 @@ use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
 use Filament\Forms\Components\DateTimePicker;
-use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\RichEditor;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TagsInput;
@@ -124,15 +124,7 @@ class ServiceResource extends Resource
 
                 Section::make('Hình ảnh & Hiển thị')
                     ->components([
-                        FileUpload::make('thumbnail')
-                            ->label('Ảnh đại diện')
-                            ->image()
-                            ->disk('public')
-                            ->directory('uploads/services')
-                            ->imageAspectRatio('16:9')
-                            ->automaticallyOpenImageEditorForAspectRatio()
-                            ->imageEditor()
-                            ->maxSize(10240),
+                        ThumbnailUpload::make('Ảnh đại diện', 'uploads/services'),
                         TextInput::make('icon')
                             ->label('Tên Icon (nếu có)'),
                         Toggle::make('is_featured')

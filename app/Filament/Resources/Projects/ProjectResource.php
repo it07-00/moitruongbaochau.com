@@ -4,6 +4,7 @@ namespace App\Filament\Resources\Projects;
 
 use App\ContentStatus;
 use App\Filament\Forms\Components\SeoSection;
+use App\Filament\Forms\Components\ThumbnailUpload;
 use App\Filament\Resources\Projects\Pages\CreateProject;
 use App\Filament\Resources\Projects\Pages\EditProject;
 use App\Filament\Resources\Projects\Pages\ListProjects;
@@ -15,7 +16,6 @@ use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
 use Filament\Forms\Components\DatePicker;
 use Filament\Forms\Components\DateTimePicker;
-use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\RichEditor;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TagsInput;
@@ -128,15 +128,7 @@ class ProjectResource extends Resource
 
                 Section::make('Hình ảnh & Thời gian')
                     ->components([
-                        FileUpload::make('thumbnail')
-                            ->label('Ảnh dự án')
-                            ->image()
-                            ->disk('public')
-                            ->directory('uploads/projects')
-                            ->imageAspectRatio('16:9')
-                            ->automaticallyOpenImageEditorForAspectRatio()
-                            ->imageEditor()
-                            ->maxSize(10240),
+                        ThumbnailUpload::make('Ảnh dự án', 'uploads/projects'),
                         DatePicker::make('completed_at')
                             ->label('Ngày hoàn thành'),
                         Toggle::make('is_featured')

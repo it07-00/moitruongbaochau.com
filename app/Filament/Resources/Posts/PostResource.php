@@ -5,6 +5,7 @@ namespace App\Filament\Resources\Posts;
 use App\ContentStatus;
 use App\Filament\Forms\Components\ResourceSharingSection;
 use App\Filament\Forms\Components\SeoSection;
+use App\Filament\Forms\Components\ThumbnailUpload;
 use App\Filament\Resources\Posts\Pages\CreatePost;
 use App\Filament\Resources\Posts\Pages\EditPost;
 use App\Filament\Resources\Posts\Pages\ListPosts;
@@ -128,15 +129,7 @@ class PostResource extends Resource
 
                 Section::make('Ảnh đại diện & Hiển thị')
                     ->components([
-                        FileUpload::make('thumbnail')
-                            ->label('Ảnh đại diện bài viết')
-                            ->image()
-                            ->disk('public')
-                            ->directory('uploads/posts')
-                            ->imageAspectRatio('16:9')
-                            ->automaticallyOpenImageEditorForAspectRatio()
-                            ->imageEditor()
-                            ->maxSize(10240),
+                        ThumbnailUpload::make('Ảnh đại diện bài viết', 'uploads/posts'),
                         Toggle::make('is_featured')
                             ->label('Đánh dấu là bài viết nổi bật')
                             ->default(false),

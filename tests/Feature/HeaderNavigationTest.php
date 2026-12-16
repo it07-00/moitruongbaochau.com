@@ -112,7 +112,8 @@ class HeaderNavigationTest extends TestCase
         $this->assertTrue($custom->fresh()->is_active);
         $legal = PostCategory::query()->where('slug', 'van-ban-phap-luat')->firstOrFail();
         $this->assertTrue($legal->is_active);
-        $this->assertTrue($news->children()->where('url', '/tin-tuc?category=van-ban-phap-luat')->exists());
+        $this->assertSame(1, $news->children()->where('url', '/van-ban-phap-luat')->where('is_active', true)->count());
+        $this->assertFalse($news->children()->where('url', '/tin-tuc?category=van-ban-phap-luat')->where('is_active', true)->exists());
         $this->assertTrue($menu->items()->where('url', '/dich-vu/'.$service->slug)->exists());
 
         $legalPost = Post::factory()->create([
@@ -120,10 +121,15 @@ class HeaderNavigationTest extends TestCase
             'status' => ContentStatus::Published,
             'published_at' => now(),
         ]);
-        Post::factory()->create(['status' => ContentStatus::Published, 'published_at' => now()]);
+        $regularPost = Post::factory()->create(['status' => ContentStatus::Published, 'published_at' => now()]);
         $this->get(route('posts.index', ['category' => $legal->slug]))
+            ->assertStatus(301)
+            ->assertRedirect(route('legal-documents.index'));
+        $this->get(route('legal-documents.index'))->assertOk();
+        $this->assertModelExists($legalPost);
+        $this->get(route('posts.index'))
             ->assertOk()
-            ->assertViewHas('posts', fn ($posts): bool => $posts->modelKeys() === [$legalPost->id]);
+            ->assertViewHas('posts', fn ($posts): bool => $posts->modelKeys() === [$regularPost->id]);
     }
 
     public function test_admin_can_save_label_parent_order_and_visibility_and_refresh_header(): void
