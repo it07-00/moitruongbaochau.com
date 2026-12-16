@@ -57,7 +57,28 @@ class AutomaticFrontendImageTest extends TestCase
 
     private function manifest(): array
     {
-        return json_decode(File::get(public_path('assets/images/optimized/frontend-images.json')), true, flags: JSON_THROW_ON_ERROR);
+        return json_decode(File::get(public_path('assets/images/optimized/frontend-images.runtime.json')), true, flags: JSON_THROW_ON_ERROR);
+    }
+
+    public function test_upload_keeps_the_versioned_manifest_intact_and_overrides_only_the_replaced_image(): void
+    {
+        $file = public_path('assets/images/optimized/frontend-images.json');
+        File::ensureDirectoryExists(dirname($file));
+        $path = $this->image('updated.png', 400, 200);
+        $base = json_encode([
+            'assets/images/banner.png' => ['width' => 800, 'height' => 400, 'variants' => []],
+            'storage/'.$path => ['width' => 100, 'height' => 50, 'variants' => []],
+        ], JSON_THROW_ON_ERROR);
+        File::put($file, $base);
+        $images = app(OptimizedImage::class);
+        $this->assertSame(100, $images->attributes('storage/'.$path)['width']);
+
+        $this->assertTrue(app(FrontendImageOptimizer::class)->optimize($path));
+
+        $this->assertSame($base, File::get($file));
+        $this->assertSame(['storage/'.$path], array_keys($this->manifest()));
+        $this->assertSame(400, $images->attributes('storage/'.$path)['width']);
+        $this->assertSame(800, $images->attributes('assets/images/banner.png')['width']);
     }
 
     public function test_admin_upload_creates_webp_variants_without_changing_original(): void
@@ -132,6 +153,7 @@ class AutomaticFrontendImageTest extends TestCase
             $this->assertFalse($optimizer->optimize($source));
         }
         $this->assertFileDoesNotExist(public_path('assets/images/optimized/frontend-images.json'));
+        $this->assertFileDoesNotExist(public_path('assets/images/optimized/frontend-images.runtime.json'));
     }
 
     public function test_other_admin_image_fields_and_media_library_are_covered(): void

@@ -55,8 +55,16 @@ class OptimizedImage
         }
         $path = ltrim(rawurldecode(parse_url($source, PHP_URL_PATH) ?: ''), '/');
         if ($this->manifest === null) {
-            $file = public_path('assets/images/optimized/frontend-images.json');
-            $this->manifest = is_file($file) ? (json_decode(file_get_contents($file), true) ?: []) : [];
+            $this->manifest = [];
+            foreach (['frontend-images.json', 'frontend-images.runtime.json'] as $name) {
+                $file = public_path('assets/images/optimized/'.$name);
+                if (is_file($file)) {
+                    $entries = json_decode(file_get_contents($file), true);
+                    if (is_array($entries)) {
+                        $this->manifest = array_replace($this->manifest, $entries);
+                    }
+                }
+            }
         }
         $image = $this->manifest[$path] ?? null;
         if (! $image) {

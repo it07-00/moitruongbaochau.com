@@ -107,7 +107,7 @@ class FrontendImageOptimizer
             throw new \RuntimeException('Cannot lock image manifest.');
         }
         try {
-            $manifestFile = $output.'/frontend-images.json';
+            $manifestFile = $output.'/frontend-images.runtime.json';
             $manifest = is_file($manifestFile) ? json_decode(file_get_contents($manifestFile), true, flags: JSON_THROW_ON_ERROR) : [];
             $entry = ['width' => $dimensions[0], 'height' => $dimensions[1], 'variants' => $variants];
             if (($manifest[$path] ?? null) !== $entry) {

@@ -42,8 +42,9 @@ class DailyActivityReportSheetSync
     public function buildPayload(?CarbonInterface $date = null): array
     {
         $targetDate = ($date ? Carbon::instance($date) : now())->timezone('Asia/Ho_Chi_Minh');
-        $startOfDay = $targetDate->copy()->startOfDay()->utc();
-        $endOfDay = $targetDate->copy()->endOfDay()->utc();
+        $storageTimezone = config('app.timezone');
+        $startOfDay = $targetDate->copy()->startOfDay()->timezone($storageTimezone);
+        $endOfDay = $targetDate->copy()->endOfDay()->timezone($storageTimezone);
         $dateString = $targetDate->toDateString();
 
         // 1. Page Views in day

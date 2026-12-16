@@ -38,6 +38,10 @@ class DailyActivityReportSheetSyncTest extends TestCase
 
     public function test_daily_report_command_aggregates_all_website_activity_and_sends_to_google_sheet(): void
     {
+        $this->travelTo(now('Asia/Ho_Chi_Minh')->setTime(20, 30));
+        PageView::factory()->create(['created_at' => now()->subDay()]);
+        PageView::factory()->create(['created_at' => now()->addDay()->startOfDay()]);
+
         PageView::factory()->count(3)->create([
             'page_key' => 'landing:ghg-service',
             'page_type' => 'landing',
