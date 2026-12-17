@@ -349,7 +349,7 @@
                     <span
                       class="aspect-square rounded-2xl u-flex-center c-light-button overflow-hidden border border-black/8 shadow-sm">
                       <x-frontend.image width="536" height="522"
-                        src="{{ asset(str_starts_with($websiteSettings['content_editor_logo'] ?? '', 'uploads/') ? 'storage/' . $websiteSettings['content_editor_logo'] : ($websiteSettings['content_editor_logo'] ?? 'assets/images/logo-leave-png-min.png')) }}"
+                        src="{{ \App\Support\SeoData::absoluteAsset($websiteSettings['content_editor_logo'] ?? 'assets/images/logo-leave-png-min.png') }}"
                         class="object-contain p-2"
                         alt="{{ $websiteSettings['content_editor_name'] ?? 'Ban Biên Tập Kỹ Thuật Môi Trường Bảo Châu' }}"  />
                     </span>

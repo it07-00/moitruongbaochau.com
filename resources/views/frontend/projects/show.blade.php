@@ -101,7 +101,7 @@
                   <x-frontend.image
                     width="1024"
                     height="576"
-                    src="{{ str_starts_with($project->thumbnail ?? '', 'http') ? $project->thumbnail : (str_starts_with($project->thumbnail ?? '', 'uploads/') ? asset('storage/' . $project->thumbnail) : asset('assets/images/' . ($project->thumbnail ?: 'BERICAP.jpg'))) }}"
+                    src="{{ \App\Support\SeoData::absoluteAsset($project->thumbnail ?: 'BERICAP.jpg') }}"
                     class="w-full h-full block object-cover"
                     alt="{{ $project->title }}"
                     loading="eager"
@@ -485,7 +485,7 @@
                     aria-label="{{ $relProj->title }}"
                   >
                     <x-frontend.image
-                      src="{{ str_starts_with($relProj->thumbnail ?? '', 'http') ? $relProj->thumbnail : (str_starts_with($relProj->thumbnail ?? '', 'uploads/') ? asset('storage/' . $relProj->thumbnail) : asset('assets/images/' . ($relProj->thumbnail ?: 'BERICAP.jpg'))) }}"
+                      src="{{ \App\Support\SeoData::absoluteAsset($relProj->thumbnail ?: 'BERICAP.jpg') }}"
                       class="block w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                       width="1024"
                       height="683"

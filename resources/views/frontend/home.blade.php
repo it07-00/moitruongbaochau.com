@@ -33,13 +33,7 @@
             <div class="swiper-wrapper">
               @forelse ($sliders as $index => $slide)
               @php
-                $imgSrc = str_starts_with($slide->image, 'http')
-                    ? $slide->image
-                    : (str_starts_with($slide->image, 'uploads/')
-                        ? asset('storage/' . $slide->image)
-                        : (str_starts_with($slide->image, 'assets/')
-                            ? asset($slide->image)
-                            : asset('assets/images/' . $slide->image)));
+                $imgSrc = \App\Support\SeoData::absoluteAsset($slide->image);
                 $slideTitle = $slide->title ?: 'Môi Trường Bảo Châu';
               @endphp
               <div class="swiper-slide">
@@ -107,7 +101,7 @@
                   class="absolute w-72 h-72 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none"
                 ></div>
                 <x-frontend.image
-                  sizes="(min-width: 1024px) 480px, 76vw" src="{{ $page?->thumbnail ? (str_starts_with($page->thumbnail, 'http') ? $page->thumbnail : (str_starts_with($page->thumbnail, 'uploads/') ? asset('storage/' . $page->thumbnail) : asset($page->thumbnail))) : \App\Support\SeoData::absoluteAsset($websiteSettings['about_image'] ?? 'assets/images/logo-leave-png-min.png') }}"
+                  sizes="(min-width: 1024px) 480px, 76vw" src="{{ \App\Support\SeoData::absoluteAsset($page?->thumbnail ?: $websiteSettings['about_image'] ?? 'assets/images/logo-leave-png-min.png') }}"
                   class="relative bottom-0 lg:-bottom-6 max-w-[400px] w-full h-auto opacity-80 hover:opacity-100 drop-shadow-xl hover:scale-105 transition-all duration-500"
                   width="1024"
                   height="1024"
@@ -322,7 +316,7 @@
                             @if(str_starts_with($category->icon, '<svg'))
                               {!! $category->icon !!}
                             @else
-                              <x-frontend.image src="{{ str_starts_with($category->icon, 'uploads/') ? asset('storage/' . $category->icon) : asset($category->icon) }}" sizes="40px" width="40" height="40" class="size-8 sm:size-9 lg:size-10 object-contain" alt="{{ $category->name }}" />
+                              <x-frontend.image src="{{ \App\Support\SeoData::absoluteAsset($category->icon) }}" sizes="40px" width="40" height="40" class="size-8 sm:size-9 lg:size-10 object-contain" alt="{{ $category->name }}" />
                             @endif
                           @elseif($category->slug === 'phap-ly-moi-truong')
                             <!-- Scale / Legal Icon -->
@@ -449,7 +443,7 @@
                               $thumbImg = $category->image ?: ($firstService?->thumbnail ?: 'assets/images/Huong-Dan-Thuc-Hien-Dang-Ky-Moi-Truong-1024x576.png');
                             @endphp
                             <x-frontend.image
-                              src="{{ str_starts_with($thumbImg, 'http') ? $thumbImg : (str_starts_with($thumbImg, 'uploads/') ? asset('storage/' . $thumbImg) : asset($thumbImg)) }}"
+                              src="{{ \App\Support\SeoData::absoluteAsset($thumbImg) }}"
                               sizes="(min-width: 1024px) 58vw, 100vw" class="block object-cover w-full h-full rounded-2xl aspect-16/9"
                               alt="{{ $category->name }}"
                               decoding="async"
@@ -654,7 +648,7 @@
                         title="{{ $proj->title }}"
                       >
                         <x-frontend.image
-                          src="{{ str_starts_with($proj->thumbnail ?? '', 'http') ? $proj->thumbnail : (str_starts_with($proj->thumbnail ?? '', 'uploads/') ? asset('storage/' . $proj->thumbnail) : asset('assets/images/' . ($proj->thumbnail ?: 'BERICAP.jpg'))) }}"
+                          src="{{ \App\Support\SeoData::absoluteAsset($proj->thumbnail ?: 'BERICAP.jpg') }}"
                           sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" class="block w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                           width="1024"
                           height="683"
@@ -929,7 +923,7 @@
                             @if($testimonial->avatar)
                               <span class="flex-none block">
                                 <x-frontend.image
-                                  src="{{ str_starts_with($testimonial->avatar, 'http') ? $testimonial->avatar : (str_starts_with($testimonial->avatar, 'uploads/') ? asset('storage/' . $testimonial->avatar) : asset('assets/images/' . $testimonial->avatar)) }}"
+                                  src="{{ \App\Support\SeoData::absoluteAsset($testimonial->avatar) }}"
                                   sizes="160px" class="pointer-events-none block w-auto h-10 object-contain"
                                   alt="{{ $testimonial->client_company ?: $testimonial->client_name }}"
                                   loading="lazy"
@@ -1035,7 +1029,7 @@
                       @if($partner->link)
                         <a href="{{ $partner->link }}" target="_blank" rel="noopener noreferrer" class="u-flex-center h-full py-4 px-6 c-light-button glass-effect rounded-xl border border-white hover:scale-105 transition-transform duration-300" title="{{ $partner->name }}">
                           <x-frontend.image
-                            src="{{ str_starts_with($partner->logo, 'http') ? $partner->logo : (str_starts_with($partner->logo, 'uploads/') ? asset('storage/' . $partner->logo) : asset('assets/images/' . $partner->logo)) }}"
+                            src="{{ \App\Support\SeoData::absoluteAsset($partner->logo) }}"
                             sizes="170px" class="block h-[50px] md:h-[68px] w-auto max-w-[170px] object-contain"
                             alt="{{ $partner->name }}"
                             loading="lazy"
@@ -1047,7 +1041,7 @@
                           title="{{ $partner->name }}"
                         >
                           <x-frontend.image
-                            src="{{ str_starts_with($partner->logo, 'http') ? $partner->logo : (str_starts_with($partner->logo, 'uploads/') ? asset('storage/' . $partner->logo) : asset('assets/images/' . $partner->logo)) }}"
+                            src="{{ \App\Support\SeoData::absoluteAsset($partner->logo) }}"
                             sizes="170px" class="block h-[50px] md:h-[68px] w-auto max-w-[170px] object-contain"
                             alt="{{ $partner->name }}"
                             loading="lazy"
@@ -1097,7 +1091,7 @@
                           title="{{ $press->name }}"
                         >
                           <x-frontend.image
-                            src="{{ str_starts_with($press->logo, 'http') ? $press->logo : (str_starts_with($press->logo, 'uploads/') ? asset('storage/' . $press->logo) : asset('assets/images/' . $press->logo)) }}"
+                            src="{{ \App\Support\SeoData::absoluteAsset($press->logo) }}"
                             sizes="170px" class="object-contain block h-[50px] md:h-[68px] w-auto max-w-[170px]"
                             alt="{{ $press->name }}"
                             loading="lazy"

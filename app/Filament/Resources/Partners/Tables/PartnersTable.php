@@ -2,6 +2,8 @@
 
 namespace App\Filament\Resources\Partners\Tables;
 
+use App\Models\Partner;
+use App\Support\SeoData;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
@@ -22,7 +24,7 @@ class PartnersTable
                 ImageColumn::make('logo')
                     ->label('Logo')
                     ->disk('public')
-                    ->defaultImageUrl(fn ($record) => $record->logo ? (str_starts_with($record->logo, 'http') ? $record->logo : (str_starts_with($record->logo, 'uploads/') ? asset('storage/'.$record->logo) : asset('assets/images/'.$record->logo))) : null)
+                    ->defaultImageUrl(fn (Partner $record): ?string => SeoData::absoluteAsset($record->logo))
                     ->imageWidth(100)
                     ->imageHeight(50),
                 TextColumn::make('name')

@@ -10,6 +10,7 @@ use App\Filament\Resources\Projects\Pages\EditProject;
 use App\Filament\Resources\Projects\Pages\ListProjects;
 use App\Models\Project;
 use App\Support\RichContentNormalizer;
+use App\Support\SeoData;
 use BackedEnum;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteBulkAction;
@@ -172,7 +173,7 @@ class ProjectResource extends Resource
                     ->label('Ảnh')
                     ->disk('public')
                     ->circular()
-                    ->defaultImageUrl(fn ($record) => $record->thumbnail ? (str_starts_with($record->thumbnail, 'http') ? $record->thumbnail : (str_starts_with($record->thumbnail, 'uploads/') ? asset('storage/'.$record->thumbnail) : asset('assets/images/'.$record->thumbnail))) : null),
+                    ->defaultImageUrl(fn (Project $record): ?string => SeoData::absoluteAsset($record->thumbnail)),
                 TextColumn::make('title')
                     ->label('Tên dự án')
                     ->searchable()

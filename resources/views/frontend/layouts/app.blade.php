@@ -6,8 +6,8 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <meta name="cta-track-url" content="{{ route('cta.track', [], false) }}">
     <x-seo :seo="$seo ?? []" />
-    <link rel="icon" href="{{ asset(str_starts_with($websiteSettings['favicon'] ?? '', 'uploads/') ? 'storage/'.$websiteSettings['favicon'] : ($websiteSettings['favicon'] ?? 'assets/images/cropped-chuan-192x192.png')) }}" sizes="192x192">
-    <link rel="apple-touch-icon" href="{{ asset(str_starts_with($websiteSettings['favicon'] ?? '', 'uploads/') ? 'storage/'.$websiteSettings['favicon'] : ($websiteSettings['favicon'] ?? 'assets/images/cropped-chuan-192x192.png')) }}">
+    <link rel="icon" href="{{ \App\Support\SeoData::absoluteAsset($websiteSettings['favicon'] ?? 'assets/images/cropped-chuan-192x192.png') }}" sizes="192x192">
+    <link rel="apple-touch-icon" href="{{ \App\Support\SeoData::absoluteAsset($websiteSettings['favicon'] ?? 'assets/images/cropped-chuan-192x192.png') }}">
     @foreach(['Regular', 'SemiBold'] as $fontWeight)
         <link rel="preload" href="{{ asset('assets/fonts/SVN-Poppins-'.$fontWeight.'.subset.woff') }}?v={{ substr(hash_file('sha256', public_path('assets/fonts/SVN-Poppins-'.$fontWeight.'.subset.woff')), 0, 12) }}" as="font" type="font/woff" crossorigin>
     @endforeach

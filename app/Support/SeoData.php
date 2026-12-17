@@ -184,11 +184,13 @@ class SeoData
             return null;
         }
 
-        if (Str::startsWith($path, ['http://', 'https://'])) {
+        $path = trim($path);
+        if (Str::startsWith($path, ['http://', 'https://', '//'])) {
             return $path;
         }
 
-        if (Str::startsWith($path, 'uploads/')) {
+        $path = ltrim($path, '/');
+        if (Str::startsWith($path, ['uploads/', 'media/'])) {
             return asset('storage/'.$path);
         }
 
@@ -196,7 +198,7 @@ class SeoData
             return asset($path);
         }
 
-        return asset('assets/images/'.ltrim($path, '/'));
+        return asset('assets/images/'.$path);
     }
 
     /**

@@ -11,6 +11,7 @@ use App\Filament\Resources\Services\Pages\EditService;
 use App\Filament\Resources\Services\Pages\ListServices;
 use App\Models\Service;
 use App\Support\RichContentNormalizer;
+use App\Support\SeoData;
 use BackedEnum;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteBulkAction;
@@ -174,7 +175,7 @@ class ServiceResource extends Resource
                     ->label('Ảnh')
                     ->disk('public')
                     ->circular()
-                    ->defaultImageUrl(fn ($record) => $record->thumbnail ? (str_starts_with($record->thumbnail, 'http') ? $record->thumbnail : (str_starts_with($record->thumbnail, 'uploads/') ? asset('storage/'.$record->thumbnail) : asset('assets/images/'.$record->thumbnail))) : null),
+                    ->defaultImageUrl(fn (Service $record): ?string => SeoData::absoluteAsset($record->thumbnail)),
                 TextColumn::make('name')
                     ->label('Tên dịch vụ')
                     ->searchable()

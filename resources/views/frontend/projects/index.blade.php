@@ -213,7 +213,7 @@
                       title="{{ $proj->title }}"
                     >
                       <x-frontend.image
-                        src="{{ str_starts_with($proj->thumbnail ?? '', 'http') ? $proj->thumbnail : (str_starts_with($proj->thumbnail ?? '', 'uploads/') ? asset('storage/' . $proj->thumbnail) : asset('assets/images/' . ($proj->thumbnail ?: 'BERICAP.jpg'))) }}"
+                        src="{{ \App\Support\SeoData::absoluteAsset($proj->thumbnail ?: 'BERICAP.jpg') }}"
                         class="block w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                         width="1024"
                         height="683"
@@ -498,7 +498,7 @@
                         title="{{ $partner->name }}"
                       >
                         <x-frontend.image
-                          src="{{ str_starts_with($partner->logo, 'http') ? $partner->logo : (str_starts_with($partner->logo, 'uploads/') ? asset('storage/' . $partner->logo) : asset('assets/images/' . $partner->logo)) }}"
+                          src="{{ \App\Support\SeoData::absoluteAsset($partner->logo) }}"
                           sizes="170px"
                           class="block h-[50px] md:h-[68px] w-auto max-w-[170px] object-contain"
                           alt="{{ $partner->name }}"
@@ -512,7 +512,7 @@
                         title="{{ $partner->name }}"
                       >
                         <x-frontend.image
-                          src="{{ str_starts_with($partner->logo, 'http') ? $partner->logo : (str_starts_with($partner->logo, 'uploads/') ? asset('storage/' . $partner->logo) : asset('assets/images/' . $partner->logo)) }}"
+                          src="{{ \App\Support\SeoData::absoluteAsset($partner->logo) }}"
                           sizes="170px"
                           class="block h-[50px] md:h-[68px] w-auto max-w-[170px] object-contain"
                           alt="{{ $partner->name }}"

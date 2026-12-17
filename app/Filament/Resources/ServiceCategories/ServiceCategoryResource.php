@@ -6,6 +6,7 @@ use App\Filament\Resources\ServiceCategories\Pages\CreateServiceCategory;
 use App\Filament\Resources\ServiceCategories\Pages\EditServiceCategory;
 use App\Filament\Resources\ServiceCategories\Pages\ListServiceCategories;
 use App\Models\ServiceCategory;
+use App\Support\SeoData;
 use BackedEnum;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteBulkAction;
@@ -95,7 +96,7 @@ class ServiceCategoryResource extends Resource
                     ->label('Hình ảnh')
                     ->disk('public')
                     ->circular()
-                    ->defaultImageUrl(fn ($record) => $record->image ? (str_starts_with($record->image, 'http') ? $record->image : (str_starts_with($record->image, 'uploads/') ? asset('storage/'.$record->image) : asset('assets/images/'.$record->image))) : null),
+                    ->defaultImageUrl(fn (ServiceCategory $record): ?string => SeoData::absoluteAsset($record->image)),
                 TextColumn::make('name')
                     ->label('Tên danh mục')
                     ->searchable()

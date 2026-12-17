@@ -2,6 +2,8 @@
 
 namespace App\Filament\Resources\Sliders\Tables;
 
+use App\Models\Slider;
+use App\Support\SeoData;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
@@ -21,6 +23,7 @@ class SlidersTable
                 ImageColumn::make('image')
                     ->label('Hình ảnh')
                     ->disk('public')
+                    ->defaultImageUrl(fn (Slider $record): ?string => SeoData::absoluteAsset($record->image))
                     ->imageWidth(120)
                     ->imageHeight(60),
                 TextColumn::make('title')

@@ -3,7 +3,7 @@
 <article {{ $attributes->merge(['class' => 'group h-full rounded-3xl border border-black/8 bg-white overflow-hidden shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl']) }}>
     @if (filled($image))
         <a href="{{ $url }}" class="block overflow-hidden aspect-[16/10] bg-gray-100">
-            <img src="{{ str_starts_with($image, 'http') ? $image : asset('assets/images/'.ltrim($image, '/')) }}" width="768" height="480" loading="lazy" decoding="async" alt="{{ $title }}" class="size-full object-cover transition-transform duration-500 group-hover:scale-105">
+            <img src="{{ \App\Support\SeoData::absoluteAsset($image) }}" width="768" height="480" loading="lazy" decoding="async" alt="{{ $title }}" class="size-full object-cover transition-transform duration-500 group-hover:scale-105">
         </a>
     @endif
     <div class="p-5 sm:p-6">

@@ -10,6 +10,7 @@ use App\Filament\Resources\Pages\Pages\EditPage;
 use App\Filament\Resources\Pages\Pages\ListPages;
 use App\Models\Page;
 use App\Support\RichContentNormalizer;
+use App\Support\SeoData;
 use BackedEnum;
 use Filament\Actions\Action;
 use Filament\Actions\BulkActionGroup;
@@ -389,7 +390,7 @@ class PageResource extends Resource
                     ->label('Ảnh')
                     ->disk('public')
                     ->circular()
-                    ->defaultImageUrl(fn ($record) => $record->thumbnail ? (str_starts_with($record->thumbnail, 'http') ? $record->thumbnail : (str_starts_with($record->thumbnail, 'uploads/') ? asset('storage/'.$record->thumbnail) : asset($record->thumbnail))) : null),
+                    ->defaultImageUrl(fn (Page $record): ?string => SeoData::absoluteAsset($record->thumbnail)),
                 TextColumn::make('title')
                     ->label('Tiêu đề trang')
                     ->searchable()

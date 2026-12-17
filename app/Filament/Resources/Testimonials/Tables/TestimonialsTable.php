@@ -2,6 +2,8 @@
 
 namespace App\Filament\Resources\Testimonials\Tables;
 
+use App\Models\Testimonial;
+use App\Support\SeoData;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
@@ -22,7 +24,7 @@ class TestimonialsTable
                     ->label('Ảnh / Logo')
                     ->disk('public')
                     ->circular()
-                    ->defaultImageUrl(fn ($record) => $record->avatar ? (str_starts_with($record->avatar, 'http') ? $record->avatar : (str_starts_with($record->avatar, 'uploads/') ? asset('storage/'.$record->avatar) : asset('assets/images/'.$record->avatar))) : null),
+                    ->defaultImageUrl(fn (Testimonial $record): ?string => SeoData::absoluteAsset($record->avatar)),
                 TextColumn::make('client_name')
                     ->label('Khách hàng')
                     ->searchable()

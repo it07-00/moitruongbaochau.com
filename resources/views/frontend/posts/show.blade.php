@@ -147,7 +147,7 @@
                     <span
                       class="aspect-square rounded-2xl u-flex-center c-light-button overflow-hidden border border-black/8 shadow-sm">
                       <x-frontend.image width="536" height="522"
-                        src="{{ asset(str_starts_with($websiteSettings['content_editor_logo'] ?? '', 'uploads/') ? 'storage/' . $websiteSettings['content_editor_logo'] : ($websiteSettings['content_editor_logo'] ?? 'assets/images/logo-leave-png-min.png')) }}"
+                        src="{{ \App\Support\SeoData::absoluteAsset($websiteSettings['content_editor_logo'] ?? 'assets/images/logo-leave-png-min.png') }}"
                         class="object-contain p-2"
                         alt="{{ $websiteSettings['content_editor_name'] ?? 'Ban Biên Tập Kỹ Thuật Môi Trường Bảo Châu' }}"  />
                     </span>
@@ -296,7 +296,7 @@
               <a class="block w-full h-full c-scale-effect" href="{{ route('posts.show', $relPost->slug) }}"
                 aria-label="{{ $relPost->title }}">
                 <x-frontend.image
-                  src="{{ str_starts_with($relPost->thumbnail ?? '', 'http') ? $relPost->thumbnail : (str_starts_with($relPost->thumbnail ?? '', 'uploads/') ? asset('storage/' . $relPost->thumbnail) : asset('assets/images/' . ($relPost->thumbnail ?: '1-768x427.png'))) }}"
+                  src="{{ \App\Support\SeoData::absoluteAsset($relPost->thumbnail ?: '1-768x427.png') }}"
                   class="block w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                   width="1024" height="683" alt="{{ $relPost->title }}" loading="lazy"  />
               </a>

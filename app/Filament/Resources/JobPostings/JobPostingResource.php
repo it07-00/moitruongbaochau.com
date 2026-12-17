@@ -9,6 +9,7 @@ use App\Filament\Resources\JobPostings\Pages\EditJobPosting;
 use App\Filament\Resources\JobPostings\Pages\ListJobPostings;
 use App\Models\JobPosting;
 use App\Support\RichContentNormalizer;
+use App\Support\SeoData;
 use BackedEnum;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteBulkAction;
@@ -187,7 +188,7 @@ class JobPostingResource extends Resource
                 ImageColumn::make('thumbnail')
                     ->label('Ảnh')
                     ->disk('public')
-                    ->defaultImageUrl(fn ($record) => $record->thumbnail ? (str_starts_with($record->thumbnail, 'http') ? $record->thumbnail : (str_starts_with($record->thumbnail, 'uploads/') ? asset('storage/'.$record->thumbnail) : asset('assets/images/'.$record->thumbnail))) : asset('assets/images/Bai-Dang-Bao-Chau-1024x572.png')),
+                    ->defaultImageUrl(fn (JobPosting $record): ?string => SeoData::absoluteAsset($record->thumbnail ?: 'Bai-Dang-Bao-Chau-1024x572.png')),
                 TextColumn::make('title')
                     ->label('Vị trí tuyển dụng')
                     ->searchable()

@@ -44,7 +44,7 @@
                 <div class="relative w-full max-w-lg">
                   <div class="absolute -inset-4 bg-primary/10 rounded-3xl blur-2xl -z-10"></div>
                   @php
-                    $aboutImg = $page->thumbnail ? (str_starts_with($page->thumbnail, 'http') ? $page->thumbnail : (str_starts_with($page->thumbnail, 'uploads/') ? asset('storage/' . $page->thumbnail) : asset($page->thumbnail))) : \App\Support\SeoData::absoluteAsset($websiteSettings['about_image'] ?? 'assets/images/logo-leave-png-min.png');
+                    $aboutImg = \App\Support\SeoData::absoluteAsset($page->thumbnail ?: $websiteSettings['about_image'] ?? 'assets/images/logo-leave-png-min.png');
                   @endphp
                   <x-frontend.image
                     src="{{ $aboutImg }}"
@@ -672,7 +672,7 @@
                       @if($partner->link)
                         <a href="{{ $partner->link }}" target="_blank" rel="noopener noreferrer" class="u-flex-center h-full py-4 px-6 c-light-button glass-effect rounded-xl border border-white hover:scale-105 transition-transform duration-300" title="{{ $partner->name }}">
                           <x-frontend.image
-                            src="{{ str_starts_with($partner->logo, 'http') ? $partner->logo : (str_starts_with($partner->logo, 'uploads/') ? asset('storage/' . $partner->logo) : asset('assets/images/' . $partner->logo)) }}"
+                            src="{{ \App\Support\SeoData::absoluteAsset($partner->logo) }}"
                             class="block h-[50px] md:h-[68px] w-auto max-w-[170px] object-contain"
                             alt="{{ $partner->name }}"
                             loading="lazy"
@@ -681,7 +681,7 @@
                       @else
                         <span class="u-flex-center h-full py-4 px-6 c-light-button glass-effect rounded-xl border border-white" title="{{ $partner->name }}">
                           <x-frontend.image
-                            src="{{ str_starts_with($partner->logo, 'http') ? $partner->logo : (str_starts_with($partner->logo, 'uploads/') ? asset('storage/' . $partner->logo) : asset('assets/images/' . $partner->logo)) }}"
+                            src="{{ \App\Support\SeoData::absoluteAsset($partner->logo) }}"
                             class="block h-[50px] md:h-[68px] w-auto max-w-[170px] object-contain"
                             alt="{{ $partner->name }}"
                             loading="lazy"
@@ -706,7 +706,7 @@
                       @if($partner->link)
                         <a href="{{ $partner->link }}" target="_blank" rel="noopener noreferrer" class="u-flex-center h-full py-4 px-6 c-light-button glass-effect rounded-xl border border-white hover:scale-105 transition-transform duration-300" title="{{ $partner->name }}">
                           <x-frontend.image
-                            src="{{ str_starts_with($partner->logo, 'http') ? $partner->logo : (str_starts_with($partner->logo, 'uploads/') ? asset('storage/' . $partner->logo) : asset('assets/images/' . $partner->logo)) }}"
+                            src="{{ \App\Support\SeoData::absoluteAsset($partner->logo) }}"
                             class="block h-[50px] md:h-[68px] w-auto max-w-[170px] object-contain"
                             alt="{{ $partner->name }}"
                             loading="lazy"
@@ -715,7 +715,7 @@
                       @else
                         <span class="u-flex-center h-full py-4 px-6 c-light-button glass-effect rounded-xl border border-white" title="{{ $partner->name }}">
                           <x-frontend.image
-                            src="{{ str_starts_with($partner->logo, 'http') ? $partner->logo : (str_starts_with($partner->logo, 'uploads/') ? asset('storage/' . $partner->logo) : asset('assets/images/' . $partner->logo)) }}"
+                            src="{{ \App\Support\SeoData::absoluteAsset($partner->logo) }}"
                             class="block h-[50px] md:h-[68px] w-auto max-w-[170px] object-contain"
                             alt="{{ $partner->name }}"
                             loading="lazy"

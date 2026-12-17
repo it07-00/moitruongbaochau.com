@@ -183,7 +183,7 @@
                     class="my-8 rounded-3xl overflow-hidden bg-gray-50/80 shadow-xl border border-black/5 flex items-center justify-center"
                   >
                     <x-frontend.image
-                      src="{{ str_starts_with($job->thumbnail, 'http') ? $job->thumbnail : (str_starts_with($job->thumbnail, 'uploads/') ? asset('storage/'.$job->thumbnail) : asset('assets/images/'.$job->thumbnail)) }}"
+                      src="{{ \App\Support\SeoData::absoluteAsset($job->thumbnail) }}"
                       sizes="(min-width: 1024px) 66vw, 100vw"
                       class="w-full h-auto object-contain mx-auto block"
                       style="max-height: 85vh;"

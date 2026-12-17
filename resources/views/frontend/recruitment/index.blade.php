@@ -540,7 +540,7 @@
                         title="{{ $partner->name }}"
                       >
                         <x-frontend.image
-                          src="{{ str_starts_with($partner->logo, 'http') ? $partner->logo : (str_starts_with($partner->logo, 'uploads/') ? asset('storage/' . $partner->logo) : asset('assets/images/' . $partner->logo)) }}"
+                          src="{{ \App\Support\SeoData::absoluteAsset($partner->logo) }}"
                           sizes="170px"
                           class="block h-[50px] md:h-[68px] w-auto max-w-[170px] object-contain"
                           alt="{{ $partner->name }}"
@@ -554,7 +554,7 @@
                         title="{{ $partner->name }}"
                       >
                         <x-frontend.image
-                          src="{{ str_starts_with($partner->logo, 'http') ? $partner->logo : (str_starts_with($partner->logo, 'uploads/') ? asset('storage/' . $partner->logo) : asset('assets/images/' . $partner->logo)) }}"
+                          src="{{ \App\Support\SeoData::absoluteAsset($partner->logo) }}"
                           sizes="170px"
                           class="block h-[50px] md:h-[68px] w-auto max-w-[170px] object-contain"
                           alt="{{ $partner->name }}"

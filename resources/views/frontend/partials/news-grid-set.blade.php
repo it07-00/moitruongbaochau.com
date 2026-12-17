@@ -18,7 +18,7 @@
       @php
         $catSlug = $p0->category?->slug ?? '';
         $catName = $p0->category?->name ?? 'Tin tức';
-        $imgSrc = str_starts_with($p0->thumbnail ?? '', 'http') ? $p0->thumbnail : (str_starts_with($p0->thumbnail ?? '', 'uploads/') ? asset('storage/' . $p0->thumbnail) : asset('assets/images/' . ($p0->thumbnail ?: 'Huong-Dan-Thuc-Hien-Dang-Ky-Moi-Truong-768x432.png')));
+        $imgSrc = \App\Support\SeoData::absoluteAsset($p0->thumbnail ?: 'Huong-Dan-Thuc-Hien-Dang-Ky-Moi-Truong-768x432.png');
       @endphp
       <div class="item flex flex-col group relative" data-category="{{ $catSlug }}">
         <div class="c-cover rounded-xl md:rounded-2xl overflow-hidden">
@@ -46,7 +46,7 @@
       @php
         $catSlug = $p1->category?->slug ?? '';
         $catName = $p1->category?->name ?? 'Tin tức';
-        $imgSrc = str_starts_with($p1->thumbnail ?? '', 'http') ? $p1->thumbnail : (str_starts_with($p1->thumbnail ?? '', 'uploads/') ? asset('storage/' . $p1->thumbnail) : asset('assets/images/' . ($p1->thumbnail ?: 'Lich-thang-8-768x432.png')));
+        $imgSrc = \App\Support\SeoData::absoluteAsset($p1->thumbnail ?: 'Lich-thang-8-768x432.png');
       @endphp
       <div class="item flex flex-col group relative" data-category="{{ $catSlug }}">
         <div class="c-cover rounded-xl md:rounded-2xl overflow-hidden">
@@ -76,7 +76,7 @@
     @php
       $catSlug = $p2->category?->slug ?? '';
       $catName = $p2->category?->name ?? 'Tin tức';
-      $imgSrc = str_starts_with($p2->thumbnail ?? '', 'http') ? $p2->thumbnail : (str_starts_with($p2->thumbnail ?? '', 'uploads/') ? asset('storage/' . $p2->thumbnail) : asset('assets/images/' . ($p2->thumbnail ?: '6-768x429.png')));
+      $imgSrc = \App\Support\SeoData::absoluteAsset($p2->thumbnail ?: '6-768x429.png');
     @endphp
     <!-- Item lớn 1 (dưới cột trái) -->
     <div class="item flex flex-col group relative" data-category="{{ $catSlug }}">
@@ -108,7 +108,7 @@
     @php
       $catSlug = $p3->category?->slug ?? '';
       $catName = $p3->category?->name ?? 'Tin tức';
-      $imgSrc = str_starts_with($p3->thumbnail ?? '', 'http') ? $p3->thumbnail : (str_starts_with($p3->thumbnail ?? '', 'uploads/') ? asset('storage/' . $p3->thumbnail) : asset('assets/images/' . ($p3->thumbnail ?: 'Hinh-1-768x512.jpg')));
+      $imgSrc = \App\Support\SeoData::absoluteAsset($p3->thumbnail ?: 'Hinh-1-768x512.jpg');
     @endphp
     <!-- Item lớn 2 (trên cột phải) -->
     <div class="item flex flex-col group relative" data-category="{{ $catSlug }}">
@@ -139,7 +139,7 @@
       @php
         $catSlug = $p4->category?->slug ?? '';
         $catName = $p4->category?->name ?? 'Tin tức';
-        $imgSrc = str_starts_with($p4->thumbnail ?? '', 'http') ? $p4->thumbnail : (str_starts_with($p4->thumbnail ?? '', 'uploads/') ? asset('storage/' . $p4->thumbnail) : asset('assets/images/' . ($p4->thumbnail ?: 'Thiet-ke-chua-co-ten-2-768x429.png')));
+        $imgSrc = \App\Support\SeoData::absoluteAsset($p4->thumbnail ?: 'Thiet-ke-chua-co-ten-2-768x429.png');
       @endphp
       <div class="item flex flex-col group relative" data-category="{{ $catSlug }}">
         <div class="c-cover rounded-xl md:rounded-2xl overflow-hidden">
@@ -167,7 +167,7 @@
       @php
         $catSlug = $p5->category?->slug ?? '';
         $catName = $p5->category?->name ?? 'Tin tức';
-        $imgSrc = str_starts_with($p5->thumbnail ?? '', 'http') ? $p5->thumbnail : (str_starts_with($p5->thumbnail ?? '', 'uploads/') ? asset('storage/' . $p5->thumbnail) : asset('assets/images/' . ($p5->thumbnail ?: '118-1-768x429.png')));
+        $imgSrc = \App\Support\SeoData::absoluteAsset($p5->thumbnail ?: '118-1-768x429.png');
       @endphp
       <div class="item flex flex-col group relative" data-category="{{ $catSlug }}">
         <div class="c-cover rounded-xl md:rounded-2xl overflow-hidden">

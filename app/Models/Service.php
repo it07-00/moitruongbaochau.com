@@ -6,6 +6,7 @@ use App\ContentStatus;
 use App\Models\Concerns\HasProtectedResources;
 use App\Models\Concerns\HasPublicationStatus;
 use App\Models\Concerns\HasSeoAttributes;
+use App\Support\SeoData;
 use Database\Factories\ServiceFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -69,26 +70,6 @@ class Service extends Model
 
     public function getThumbnailUrlAttribute(): string
     {
-        if (blank($this->thumbnail)) {
-            return asset('assets/images/logo-leave-png-min.png');
-        }
-
-        if (str_starts_with($this->thumbnail, 'http://') || str_starts_with($this->thumbnail, 'https://')) {
-            return $this->thumbnail;
-        }
-
-        if (str_starts_with($this->thumbnail, 'assets/')) {
-            return asset($this->thumbnail);
-        }
-
-        if (str_starts_with($this->thumbnail, 'storage/')) {
-            return asset($this->thumbnail);
-        }
-
-        if (str_starts_with($this->thumbnail, 'uploads/')) {
-            return asset('storage/'.$this->thumbnail);
-        }
-
-        return asset('assets/images/'.ltrim($this->thumbnail, '/'));
+        return SeoData::absoluteAsset($this->thumbnail) ?? asset('assets/images/logo-leave-png-min.png');
     }
 }

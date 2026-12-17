@@ -3,6 +3,7 @@
 namespace Tests\Unit;
 
 use App\Support\OptimizedImage;
+use App\Support\SeoData;
 use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\Facades\File;
 use Tests\TestCase;
@@ -33,6 +34,31 @@ class OptimizedImageTest extends TestCase
     {
         File::ensureDirectoryExists(dirname(public_path($path)));
         File::put(public_path($path), 'image fixture');
+    }
+
+    public function test_image_paths_resolve_once_for_uploaded_static_and_external_images(): void
+    {
+        foreach ([
+            'banner.png' => 'assets/images/banner.png',
+            '/assets/images/banner.png' => 'assets/images/banner.png',
+            'uploads/posts/banner.png' => 'storage/uploads/posts/banner.png',
+            '/storage/uploads/posts/banner.png' => 'storage/uploads/posts/banner.png',
+            '/uploads/posts/banner.png' => 'storage/uploads/posts/banner.png',
+            'media/banner.png?v=2' => 'storage/media/banner.png?v=2',
+            'https://example.org/photo.png' => 'https://example.org/photo.png',
+        ] as $source => $expected) {
+            $this->assertSame(asset($expected), SeoData::absoluteAsset($source));
+        }
+
+        $this->assertNull(SeoData::absoluteAsset(' '));
+    }
+
+    public function test_service_cards_render_uploaded_images_from_public_storage(): void
+    {
+        foreach (['content-card', 'theme.card'] as $component) {
+            $html = Blade::render('<x-'.$component.' title="Dịch vụ" url="/" image="uploads/services/banner.png" />');
+            $this->assertStringContainsString('src="'.asset('storage/uploads/services/banner.png').'"', $html);
+        }
     }
 
     public function test_responsive_variants_are_sorted_and_keep_original_aspect_ratio(): void

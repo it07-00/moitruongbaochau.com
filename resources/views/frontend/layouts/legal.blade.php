@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <x-seo :seo="$seo ?? []" />
-    <link rel="icon" href="{{ asset(str_starts_with($websiteSettings['favicon'] ?? '', 'uploads/') ? 'storage/'.$websiteSettings['favicon'] : ($websiteSettings['favicon'] ?? 'assets/images/cropped-chuan-192x192.png')) }}" sizes="192x192">
+    <link rel="icon" href="{{ \App\Support\SeoData::absoluteAsset($websiteSettings['favicon'] ?? 'assets/images/cropped-chuan-192x192.png') }}" sizes="192x192">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Roboto:ital,wght@0,400;0,500;0,600;0,700;1,400;1,700&display=swap" rel="stylesheet">
@@ -31,7 +31,7 @@
 
                 <a href="{{ route('legal-documents.index') }}" class="flex min-w-0 items-center gap-3 group">
                     <img
-                        src="{{ asset(str_starts_with($websiteSettings['logo'] ?? '', 'uploads/') ? 'storage/'.$websiteSettings['logo'] : ($websiteSettings['logo'] ?? 'assets/images/logo-leave-png-min.png')) }}"
+                        src="{{ \App\Support\SeoData::absoluteAsset($websiteSettings['logo'] ?? 'assets/images/logo-leave-png-min.png') }}"
                         alt="{{ $websiteSettings['company_short_name'] ?? 'Môi Trường Bảo Châu' }}"
                         class="h-9 sm:h-10 w-auto shrink-0 object-contain"
                         loading="eager"
